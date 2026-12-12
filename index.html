@@ -39,7 +39,7 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
 .q .n{position:absolute;z-index:1;top:14px;left:14px;background:#fff;border:2px solid var(--line);border-radius:12px;font-size:12px;font-weight:900;padding:0 8px}
 .q .d{aspect-ratio:4/3;background:var(--soft);border-radius:14px;overflow:hidden}
 .art img{max-width:100%;max-height:100%;object-fit:contain;border-radius:20px}
-.q .d img,.dishbig img,.done-art img{width:100%;height:100%;object-fit:cover}
+.q .d img,.dishbig img,.done-art img{width:100%;height:100%;object-fit:cover;display:block}
 .q b{font-size:16px;line-height:1.1;font-weight:900}
 .st{display:flex;gap:2px}.st img{width:22px;height:22px}
 .big{min-height:66px;border-radius:33px;border:3px solid var(--line);background:var(--go);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 0 var(--line);transition:transform .1s;padding:0 18px}
@@ -47,7 +47,7 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
 .big.alt{background:var(--card);color:var(--ink);font-size:18px}
 .big.orange{background:var(--acc)}
 .big svg{width:32px;height:32px}
-.dishbig{background:var(--soft);border:3px solid var(--line);border-radius:28px;overflow:hidden;height:min(34vh,280px);position:relative}
+.dishbig{background:var(--soft);border:3px solid var(--line);border-radius:28px;overflow:hidden;aspect-ratio:4/3;width:min(100%,calc(min(38vh,420px)*4/3));margin:0 auto;position:relative}
 .timer{position:absolute;right:12px;top:12px;background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:2px 12px;font-weight:900;display:flex;gap:4px;align-items:center}
 .timer img{width:20px;height:20px}
 .sub{color:var(--mut);font-weight:800;margin:4px 0 0}
@@ -72,7 +72,7 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
 .momtag{display:none;align-self:center;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:30px;padding:4px 16px 4px 4px;font-weight:900;font-size:18px}
 .momtag img{width:40px;height:40px;background:#fff;border-radius:50%;object-fit:contain}
 .mom .momtag{display:flex}
-.done-art{height:min(30vh,240px);border-radius:24px;overflow:hidden}
+.done-art{aspect-ratio:4/3;width:min(100%,calc(min(30vh,320px)*4/3));margin:0 auto;border-radius:24px;overflow:hidden}
 .stars{display:flex;justify-content:center;gap:10px}
 .stars button{width:78px;height:78px;transition:transform .2s}.stars img{width:100%;height:100%;object-fit:contain}
 .stars button.on{transform:rotate(-8deg) scale(1.08)}

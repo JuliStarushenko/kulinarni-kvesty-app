@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кулінарні квести</title>
+<meta name="description" content="Прості кулінарні квести для дітей 3–4 років: покрокові рецепти з малюнками та озвученням.">
+<meta name="theme-color" content="#ffd54f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Квести">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3dc;--card:#fffaf0;--ink:#3a2a22;--mut:#8a6a55;--acc:#e8641b;--go:#43a047;--line:#3a2a22;--mom:#fff0dd}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 'Nunito',ui-rounded,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
+ padding:calc(10px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+.view{display:none;flex:1;flex-direction:column;gap:14px}.view.on{display:flex}
+.bar{display:flex;align-items:center;gap:10px;min-height:56px}
+.round{width:56px;height:56px;flex:none;border-radius:50%;background:var(--card);border:2.5px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.round svg{width:28px;height:28px}.round img{width:44px;height:44px;object-fit:contain}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);border:2.5px solid var(--line);border-radius:30px;padding:6px 14px;font-weight:900}
+.pill img{width:26px;height:26px}
+h1{font-size:clamp(28px,8.5vw,38px);line-height:1.05;margin:0;font-weight:900}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
+.hero{display:flex;align-items:center;gap:8px;background:#ffd54f;border:3px solid var(--line);border-radius:28px;padding:14px 10px 14px 18px}
+.hero .t{flex:1}.hero p{margin:6px 0 0;font-weight:800}
+.hero #heroBtn{flex:none}.hero img{width:clamp(96px,28vw,130px);height:clamp(96px,28vw,130px);object-fit:cover;border-radius:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:900px){#app{max-width:960px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.q{position:relative;background:var(--c);border:2.5px solid var(--line);border-radius:22px;padding:10px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.q:active{transform:scale(.96)}
+.q .n{position:absolute;z-index:1;top:14px;left:14px;background:#fff;border:2px solid var(--line);border-radius:12px;font-size:12px;font-weight:900;padding:0 8px}
+.q .d{aspect-ratio:4/3;background:var(--soft);border-radius:14px;overflow:hidden}
+.art img{max-width:100%;max-height:100%;object-fit:contain;border-radius:20px}
+.q .d img,.dishbig img,.done-art img{width:100%;height:100%;object-fit:cover}
+.q b{font-size:16px;line-height:1.1;font-weight:900}
+.st{display:flex;gap:2px}.st img{width:22px;height:22px}
+.big{min-height:66px;border-radius:33px;border:3px solid var(--line);background:var(--go);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 0 var(--line);transition:transform .1s;padding:0 18px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.big.alt{background:var(--card);color:var(--ink);font-size:18px}
+.big.orange{background:var(--acc)}
+.big svg{width:32px;height:32px}
+.dishbig{background:var(--soft);border:3px solid var(--line);border-radius:28px;overflow:hidden;height:min(34vh,280px);position:relative}
+.timer{position:absolute;right:12px;top:12px;background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:2px 12px;font-weight:900;display:flex;gap:4px;align-items:center}
+.timer img{width:20px;height:20px}
+.sub{color:var(--mut);font-weight:800;margin:4px 0 0}
+.lbl{font-weight:900;font-size:20px}
+.ings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ing{position:relative;background:var(--soft);border:2.5px solid var(--line);border-radius:18px;padding:8px 4px;text-align:center;transition:transform .15s}
+.ing .pics{height:60px;display:flex;align-items:center;justify-content:center;gap:2px}
+.ing .pics img{height:56px;width:56px;object-fit:contain;border-radius:12px}.ing .pics.many img{height:40px;width:40px}
+.ing .times{font-weight:900;font-size:20px}
+.ing .l{font-size:13px;line-height:1.15;font-weight:800;margin-top:4px;display:block}.ing .l b{font-size:17px;color:var(--acc)}
+.ing.ok{background:#c8e6c9}
+.ing.ok::after{content:"";position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border:2.5px solid var(--line)}
+.dots{flex:1;display:flex;gap:6px;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line);background:var(--card)}
+.dots i.on{background:var(--acc)}.dots i.cur{transform:scale(1.35)}
+.stepcard{flex:1;background:var(--card);border:3px solid var(--line);border-radius:30px;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;min-height:0}
+.stepcard.mom{background:var(--mom);border-style:dashed;border-color:var(--acc)}
+.stepnum{position:absolute;z-index:1;top:-14px;left:-6px;width:52px;height:52px;border-radius:50%;background:var(--c);border:3px solid var(--line);display:grid;place-items:center;font-size:28px;font-weight:900}
+.art{flex:1;min-height:200px;display:flex;align-items:center;justify-content:center}
+.tx{font-size:26px;line-height:1.15;font-weight:900;text-align:center}
+.tx b{color:var(--acc)}
+.momtag{display:none;align-self:center;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:30px;padding:4px 16px 4px 4px;font-weight:900;font-size:18px}
+.momtag img{width:40px;height:40px;background:#fff;border-radius:50%;object-fit:contain}
+.mom .momtag{display:flex}
+.done-art{height:min(30vh,240px);border-radius:24px;overflow:hidden}
+.stars{display:flex;justify-content:center;gap:10px}
+.stars button{width:78px;height:78px;transition:transform .2s}.stars img{width:100%;height:100%;object-fit:contain}
+.stars button.on{transform:rotate(-8deg) scale(1.08)}
+.faces{display:flex;justify-content:center;gap:16px}
+.faces button{width:66px;height:66px;border-radius:50%;opacity:.55;transition:.2s;overflow:hidden}
+.faces img{width:100%;height:100%;object-fit:contain}
+.faces button.on{opacity:1;transform:scale(1.15);box-shadow:0 0 0 4px var(--acc)}
+.center{text-align:center}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .4s}
+.dipl{background:#fffaf0;border:3px solid var(--line);outline:8px solid #ffb74d;outline-offset:-16px;border-radius:28px;padding:34px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dipl .hat{width:96px;height:96px;object-fit:contain}
+.dipl h2{color:var(--acc);font-size:44px;letter-spacing:2px}
+.dipl .nm{font-size:40px;font-weight:900;border-bottom:3px dashed var(--line);padding:0 20px;min-width:60%}
+.dgrid{display:grid;grid-template-columns:repeat(4,58px);gap:8px;margin:12px 0}
+.dgrid div{position:relative;width:58px;height:58px}.dgrid img{width:100%;height:100%}
+.dgrid span{position:absolute;inset:0;display:grid;place-items:center;padding-top:6px;font-weight:900}
+.box{background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:12px 18px}
+.box li{margin:10px 0}.box h3{margin:4px 0 8px;font-size:19px}
+.field{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field input{font:inherit;font-size:18px;font-weight:800;padding:10px 14px;border:2.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);flex:1;min-width:140px;-webkit-user-select:text;user-select:text}
+.sw{display:flex;align-items:center;gap:12px;font-weight:800;margin:8px 0}
+.sw input{width:26px;height:26px;accent-color:var(--go)}
+.hold{position:relative;overflow:hidden}
+.hold::before{content:"";position:absolute;inset:0;background:rgba(232,100,27,.25);transform:scaleX(var(--p,0));transform-origin:left}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:0}
+.ok-msg{color:var(--go);font-weight:900}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div id="app">
+
+<section class="view" id="v-home">
+  <div class="bar">
+    <div class="pill" style="margin-left:auto"><img src="img/ic_star.jpg" alt=""><span id="total">0</span></div>
+    <button class="round" id="toDipl" aria-label="Диплом"><img src="img/ic_chef_hat.jpg" alt=""></button>
+  </div>
+  <div class="hero">
+    <div class="t"><h1>Кулінарні <em>квести</em></h1><p id="hello">Привіт, кухарю! Що готуємо сьогодні?</p></div>
+    <button id="heroBtn" aria-label="Привітатися"><img src="img/hero.jpg" alt=""></button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="big alt hold" id="toParents">Для дорослих · утримуй</button>
+</section>
+
+<section class="view" id="v-quest">
+  <div class="bar"><button class="round" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pill" id="qn">Квест №1</div></div>
+  <div class="dishbig" id="qdish"></div>
+  <div><h2 id="qtitle"></h2><p class="sub" id="qsub"></p></div>
+  <div class="lbl">Що потрібно? Торкнись, коли знайдеш!</div>
+  <div class="ings" id="qings"></div>
+  <button class="big" id="start"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg> Почати!</button>
+</section>
+
+<section class="view" id="v-step">
+  <div class="bar"><button class="round" id="sback" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots" id="dots"></div><button class="round" id="speak" aria-label="Прочитати"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="stepcard" id="card">
+    <div class="stepnum" id="snum">1</div>
+    <div class="momtag"><img src="img/ic_mom.jpg" alt="">Клич маму!</div>
+    <div class="art" id="sart"></div>
+    <div class="tx" id="stx"></div>
+  </div>
+  <button class="big" id="next">Зробив!</button>
+</section>
+
+<section class="view" id="v-done">
+  <div class="bar"><button class="round" data-go="home" aria-label="До квестів"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <h2 class="center">Квест виконано!</h2>
+  <div class="done-art" id="dart"></div>
+  <div class="lbl center">Розфарбуй зірочки</div>
+  <div class="stars" id="dstars"></div>
+  <div class="lbl center">Смачно?</div>
+  <div class="faces" id="faces">
+    <button data-f="3" aria-label="Дуже смачно"><img src="img/ic_face_yum.jpg" alt=""></button><button data-f="2" aria-label="Нормально"><img src="img/ic_face_ok.jpg" alt=""></button><button data-f="1" aria-label="Не дуже"><img src="img/ic_face_meh.jpg" alt=""></button>
+  </div>
+  <button class="big orange" data-go="home">До квестів</button>
+</section>
+
+<section class="view" id="v-dipl">
+  <div class="bar"><button class="round" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="dipl">
+    <img class="hat" src="img/ic_chef_hat.jpg" alt="">
+    <h2>ДИПЛОМ</h2><div class="lbl">юного кухаря</div>
+    <p style="margin:8px 0 0;font-weight:800">Цей диплом отримує</p>
+    <div class="nm" id="dname">Юний кухар</div>
+    <div class="dgrid" id="dgrid"></div>
+    <p class="note" id="dnote"></p>
+  </div>
+</section>
+
+<section class="view" id="v-parents">
+  <div class="bar"><button class="round" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 style="font-size:26px">Для дорослих</h2></div>
+  <div class="box">
+    <h3>Іконка на робочому столі</h3>
+    <p id="installTxt" style="margin:0 0 10px"></p>
+    <button class="big orange" id="installBtn" hidden>Встановити застосунок</button>
+  </div>
+  <div class="box">
+    <h3>Ім’я маленького кухаря</h3>
+    <div class="field"><input id="nameIn" maxlength="20" placeholder="Ім’я дитини" autocomplete="off"></div>
+    <label class="sw"><input type="checkbox" id="voiceIn"> Читати кроки вголос</label>
+  </div>
+  <ul class="box">
+    <li><b>Помаранчеві кроки «Клич маму!»</b> робить дорослий: нагрівання, ніж, блендер, сіль, мед.</li>
+    <li><b>Виноград і черрі</b> для дітей до 4–5 років ріжте навздовж на половинки чи четвертинки.</li>
+    <li><b>Яйця</b> — лише в готовій страві; після сирого яйця помийте руки.</li>
+    <li><b>Омлет у чашці:</b> 60–90 с у мікрохвильовці, на півдорозі перемішати; перевірте температуру.</li>
+    <li>Перевірте <b>алергії</b> і замінюйте продукти на свої.</li>
+  </ul>
+  <button class="big alt" id="reset">Почати зірочки заново</button>
+  <p class="note" id="resetMsg"></p>
+  <p class="note">Ім’я та зірочки зберігаються лише на цьому пристрої. Працює й без інтернету.</p>
+</section>
+</div>
+<script>
+{
+const Q = [{"title": "Омлет у чашці", "sub": "Пухнастий сніданок за 5 хвилин", "time": "5 хв", "color": "#ffd54f", "soft": "#fff8e1", "img": "dish0", "ingr": [{"img": "ic_egg", "n": 1, "label": "яйце", "a": "q0_i0"}, {"img": "ic_milk", "n": 0, "label": "2 ложки молока", "a": "q0_i1"}, {"img": "ic_grated", "n": 0, "label": "жменька сиру", "a": "q0_i2"}, {"img": "ic_salt", "n": 0, "label": "щіпка солі", "a": "q0_i3"}], "steps": [{"img": "step0_0", "text": "Розбий <b>1 яйце</b> в чашку. Тук-тук!", "mom": false, "a": "q0_s0"}, {"img": "step0_1", "text": "Додай <b>2 ложки</b> молока", "mom": false, "a": "q0_s1"}, {"img": "step0_2", "text": "Мама додає щіпку солі", "mom": true, "a": "q0_s2"}, {"img": "step0_3", "text": "Перемішай виделкою. Рахуй до <b>10</b>!", "mom": false, "a": "q0_s3"}, {"img": "step0_4", "text": "Посип зверху сиром", "mom": false, "a": "q0_s4"}, {"img": "step0_5", "text": "Мама гріє в мікрохвильовці <b>1 хв</b>. Подуй — і смакуй!", "mom": true, "a": "q0_s5"}], "a": "q0"}, {"title": "Бананові оладки", "sub": "Лише 2 продукти!", "time": "10 хв", "color": "#ffb74d", "soft": "#fff3e0", "img": "dish1", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q1_i0"}, {"img": "ic_egg", "n": 1, "label": "яйце", "a": "q1_i1"}], "steps": [{"img": "step1_0", "text": "Почисти банан", "mom": false, "a": "q1_s0"}, {"img": "step1_1", "text": "Поклади банан у миску", "mom": false, "a": "q1_s1"}, {"img": "step1_2", "text": "Розімни виделкою. Тисни сильно!", "mom": false, "a": "q1_s2"}, {"img": "step1_3", "text": "Розбий яйце в миску", "mom": false, "a": "q1_s3"}, {"img": "step1_4", "text": "Перемішай, щоб було як кашка", "mom": false, "a": "q1_s4"}, {"img": "step1_5", "text": "Мама смажить оладки на сковорідці", "mom": true, "a": "q1_s5"}], "a": "q1"}, {"title": "Бутерброд-смайлик", "sub": "Зроби їжу, яка тобі всміхається", "time": "5 хв", "color": "#a5d6a7", "soft": "#f1f8e9", "img": "dish2", "ingr": [{"img": "ic_bread", "n": 1, "label": "скибка хліба", "a": "q2_i0"}, {"img": "ic_cream_cheese", "n": 0, "label": "1 ложка сиру", "a": "q2_i1"}, {"img": "ic_cucumber", "n": 2, "label": "кружечки огірка", "a": "q2_i2"}, {"img": "ic_tomato", "n": 1, "label": "помідорка", "a": "q2_i3"}, {"img": "ic_pepper", "n": 1, "label": "смужка перцю", "a": "q2_i4"}], "steps": [{"img": "step2_0", "text": "Мама нарізає овочі", "mom": true, "a": "q2_s0"}, {"img": "step2_1", "text": "Намаж сир на хліб ложкою", "mom": false, "a": "q2_s1"}, {"img": "step2_2", "text": "Поклади <b>2 очі</b> з огірка", "mom": false, "a": "q2_s2"}, {"img": "step2_3", "text": "Поклади носик-помідорку", "mom": false, "a": "q2_s3"}, {"img": "step2_4", "text": "Зроби усмішку з перцю", "mom": false, "a": "q2_s4"}, {"img": "step2_5", "text": "Усміхнись бутерброду — і з'їж його!", "mom": false, "a": "q2_s5"}], "a": "q2"}, {"title": "Фруктові шашлички", "sub": "Нанизуй, як намистинки", "time": "10 хв", "color": "#f48fb1", "soft": "#fce4ec", "img": "dish3", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q3_i0"}, {"img": "ic_strawberry", "n": 5, "label": "полуничок", "a": "q3_i1"}, {"img": "ic_grapes", "n": 0, "label": "гроно винограду", "a": "q3_i2"}, {"img": "ic_skewer", "n": 0, "label": "шпажки без гостряка", "a": "q3_i3"}], "steps": [{"img": "step3_0", "text": "Почисти банан", "mom": false, "a": "q3_s0"}, {"img": "step3_1", "text": "Поріж банан пластиковим ножиком", "mom": false, "a": "q3_s1"}, {"img": "step3_2", "text": "Мама ріже виноград навпіл", "mom": true, "a": "q3_s2"}, {"img": "step3_3", "text": "Нанизуй фрукти по черзі", "mom": false, "a": "q3_s3"}, {"img": "step3_4", "text": "Повтори: банан, полуниця, виноград!", "mom": false, "a": "q3_s4"}, {"img": "step3_5", "text": "Виклади на тарілку і пригости всіх", "mom": false, "a": "q3_s5"}], "a": "q3"}, {"title": "Йогуртова склянка", "sub": "Шар за шаром — як веселка", "time": "5 хв", "color": "#ce93d8", "soft": "#f3e5f5", "img": "dish4", "ingr": [{"img": "ic_yogurt", "n": 1, "label": "йогурт", "a": "q4_i0"}, {"img": "ic_oats", "n": 0, "label": "пластівці / гранола", "a": "q4_i1"}, {"img": "ic_strawberry", "n": 0, "label": "ягідки", "a": "q4_i2"}, {"img": "ic_honey", "n": 0, "label": "трошки меду", "a": "q4_i3"}], "steps": [{"img": "step4_0", "text": "Поклади <b>2 ложки</b> йогурту в склянку", "mom": false, "a": "q4_s0"}, {"img": "step4_1", "text": "Насип жменьку пластівців", "mom": false, "a": "q4_s1"}, {"img": "step4_2", "text": "Поклади ягідки", "mom": false, "a": "q4_s2"}, {"img": "step4_3", "text": "Ще йогурт зверху!", "mom": false, "a": "q4_s3"}, {"img": "step4_4", "text": "Мама поливає трошки меду", "mom": true, "a": "q4_s4"}, {"img": "step4_5", "text": "Бери ложку — і смакуй!", "mom": false, "a": "q4_s5"}], "a": "q4"}, {"title": "Чарівна нічна каша", "sub": "Готуєш увечері — їси вранці", "time": "5 хв + ніч", "color": "#90caf9", "soft": "#e3f2fd", "img": "dish5", "ingr": [{"img": "ic_oats", "n": 0, "label": "4 ложки пластівців", "a": "q5_i0"}, {"img": "ic_milk", "n": 0, "label": "молоко", "a": "q5_i1"}, {"img": "ic_banana", "n": 0, "label": "пів банана", "a": "q5_i2"}, {"img": "ic_jar", "n": 1, "label": "баночка з кришкою", "a": "q5_i3"}], "steps": [{"img": "step5_0", "text": "Насип <b>4 ложки</b> пластівців у баночку", "mom": false, "a": "q5_s0"}, {"img": "step5_1", "text": "Мама наливає молоко", "mom": true, "a": "q5_s1"}, {"img": "step5_2", "text": "Розімни шматочок банана", "mom": false, "a": "q5_s2"}, {"img": "step5_3", "text": "Додай банан і перемішай", "mom": false, "a": "q5_s3"}, {"img": "step5_4", "text": "Закрий кришку і постав у холодильник", "mom": false, "a": "q5_s4"}, {"img": "step5_5", "text": "Вранці каша готова! Смачного!", "mom": false, "a": "q5_s5"}], "a": "q5"}, {"title": "Піца на тості", "sub": "Маленька піца для великого кухаря", "time": "10 хв", "color": "#ef9a9a", "soft": "#ffebee", "img": "dish6", "ingr": [{"img": "ic_bread", "n": 1, "label": "тост", "a": "q6_i0"}, {"img": "ic_ketchup", "n": 0, "label": "1 ложка соусу", "a": "q6_i1"}, {"img": "ic_grated", "n": 0, "label": "жменька сиру", "a": "q6_i2"}, {"img": "ic_ham", "n": 0, "label": "шинка", "a": "q6_i3"}, {"img": "ic_corn", "n": 0, "label": "кукурудза", "a": "q6_i4"}], "steps": [{"img": "step6_0", "text": "Намаж соус ложкою на тост", "mom": false, "a": "q6_s0"}, {"img": "step6_1", "text": "Поклади шматочки шинки", "mom": false, "a": "q6_s1"}, {"img": "step6_2", "text": "Насип кукурудзу", "mom": false, "a": "q6_s2"}, {"img": "step6_3", "text": "Посип сиром — побільше!", "mom": false, "a": "q6_s3"}, {"img": "step6_4", "text": "Мама запікає піцу в духовці", "mom": true, "a": "q6_s4"}, {"img": "step6_5", "text": "Почекай, поки охолоне, і їж!", "mom": false, "a": "q6_s5"}], "a": "q6"}, {"title": "Рожевий смузі", "sub": "Вітамінний коктейль-бульбашка", "time": "5 хв", "color": "#f8bbd0", "soft": "#fce4ec", "img": "dish7", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q7_i0"}, {"img": "ic_strawberry", "n": 5, "label": "полуничок", "a": "q7_i1"}, {"img": "ic_milk", "n": 0, "label": "1 склянка молока", "a": "q7_i2"}], "steps": [{"img": "step7_0", "text": "Почисти банан", "mom": false, "a": "q7_s0"}, {"img": "step7_1", "text": "Поламай банан руками в блендер", "mom": false, "a": "q7_s1"}, {"img": "step7_2", "text": "Кинь <b>5 полуничок</b>. Рахуй: 1, 2, 3, 4, 5!", "mom": false, "a": "q7_s2"}, {"img": "step7_3", "text": "Мама наливає молоко", "mom": true, "a": "q7_s3"}, {"img": "step7_4", "text": "Натисни кнопку разом з мамою. Ж-ж-ж!", "mom": true, "a": "q7_s4"}, {"img": "step7_5", "text": "Налий у склянку, візьми трубочку — пий!", "mom": false, "a": "q7_s5"}], "a": "q7"}];
+const $ = s => document.querySelector(s);
+const M = {"dish6": "dish6.jpg", "ic_face_ok": "ic_face_ok.jpg", "dish7": "dish7.jpg", "ic_mom": "ic_mom.jpg", "ic_oats": "ic_oats.jpg", "ic_ketchup": "ic_ketchup.jpg", "dish5": "dish5.jpg", "ic_banana": "ic_banana.jpg", "dish4": "dish4.jpg", "dish0": "dish0.jpg", "hero": "hero.jpg", "dish1": "dish1.jpg", "dish3": "dish3.jpg", "dish2": "dish2.jpg", "ic_chef_hat": "ic_chef_hat.jpg", "ic_milk": "ic_milk.jpg", "ic_cucumber": "ic_cucumber.jpg", "ic_grapes": "ic_grapes.jpg", "ic_cream_cheese": "ic_cream_cheese.jpg", "ic_pepper": "ic_pepper.jpg", "ic_salt": "ic_salt.jpg", "ic_grated": "ic_grated.jpg", "ic_jar": "ic_jar.jpg", "ic_corn": "ic_corn.jpg", "ic_clock": "ic_clock.jpg", "step1_5": "step1_5.jpg", "ic_skewer": "ic_skewer.jpg", "ic_face_yum": "ic_face_yum.jpg", "step1_4": "step1_4.jpg", "ic_star": "ic_star.jpg", "ic_yogurt": "ic_yogurt.jpg", "ic_honey": "ic_honey.jpg", "ic_egg": "ic_egg.jpg", "ic_star_empty": "ic_star_empty.jpg", "ic_face_meh": "ic_face_meh.jpg", "step1_3": "step1_3.jpg", "step1_2": "step1_2.jpg", "ic_tomato": "ic_tomato.jpg", "step1_0": "step1_0.jpg", "ic_ham": "ic_ham.jpg", "step1_1": "step1_1.jpg", "step0_5": "step0_5.jpg", "step0_4": "step0_4.jpg", "step0_0": "step0_0.jpg", "ic_bread": "ic_bread.jpg", "step0_1": "step0_1.jpg", "step0_3": "step0_3.jpg", "ic_strawberry": "ic_strawberry.jpg", "step0_2": "step0_2.jpg", "ic_hand": "ic_hand.png", "ic_heart": "ic_heart.png", "ic_apron": "ic_apron.png", "ic_no_taste": "ic_no_taste.png", "step5_1": "step5_1.png", "ic_sponge": "ic_sponge.png", "step7_3": "step7_3.png", "step7_2": "step7_2.png", "step5_0": "step5_0.png", "ic_hot": "ic_hot.png", "step3_4": "step3_4.png", "step5_2": "step5_2.png", "step7_0": "step7_0.png", "step7_1": "step7_1.png", "step5_3": "step5_3.png", "step3_5": "step3_5.png", "step3_1": "step3_1.png", "step7_5": "step7_5.png", "step7_4": "step7_4.png", "step3_0": "step3_0.png", "step3_2": "step3_2.png", "step5_4": "step5_4.png", "step5_5": "step5_5.png", "step3_3": "step3_3.png", "ic_kid": "ic_kid.png", "step6_0": "step6_0.png", "step4_2": "step4_2.png", "step2_4": "step2_4.png", "step2_5": "step2_5.png", "step4_3": "step4_3.png", "step6_1": "step6_1.png", "step6_3": "step6_3.png", "step4_1": "step4_1.png", "step4_0": "step4_0.png", "step6_2": "step6_2.png", "step4_4": "step4_4.png", "step2_2": "step2_2.png", "step2_3": "step2_3.png", "step4_5": "step4_5.png", "step6_5": "step6_5.png", "step2_1": "step2_1.png", "step2_0": "step2_0.png", "step6_4": "step6_4.png"};
+const im = n => 'img/' + (M[n] || n + '.png');
+const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+let S = load('kq-stars', {}), name = load('kq-name', ''), voiceOn = load('kq-voice', true);
+let qi = 0, si = 0;
+const save = () => store('kq-stars', S);
+
+// --- озвучка: готові mp3, а якщо файлу немає — голос телефона ---
+const player = new Audio(); player.preload = 'auto';
+const plain = h => h.replace(/<[^>]+>/g, '');
+function say(id, fallback) {
+  if (!voiceOn) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  player.pause(); player.src = `audio/${id}.mp3`; player.currentTime = 0;
+  player.play().catch(() => sys(fallback));
+}
+player.onerror = () => {};
+function sys(t) {
+  if (!t) return;
+  try { const u = new SpeechSynthesisUtterance(t); u.lang = 'uk-UA'; u.rate = .9;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('uk')); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
+}
+
+const show = v => { document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); window.scrollTo(0, 0); };
+const starRow = n => [1, 2, 3].map(k => `<img src="${im(k <= n ? 'ic_star' : 'ic_star_empty')}" alt="">`).join('');
+const setName = () => { $('#hello').textContent = name ? `Привіт, ${name}! Що готуємо сьогодні?` : 'Привіт, кухарю! Що готуємо сьогодні?';
+  $('#dname').textContent = name || 'Юний кухар'; $('#nameIn').value = name; };
+
+function home() {
+  $('#grid').innerHTML = Q.map((q, i) => `<button class="q" data-q="${i}" style="--c:${q.color};--soft:${q.soft}">
+    <span class="n">№${i + 1}</span><div class="d"><img src="${im(q.img)}" alt=""></div><b>${q.title}</b><div class="st">${starRow((S[i] || {}).s || 0)}</div></button>`).join('');
+  $('#total').textContent = Object.values(S).reduce((a, x) => a + (x.s || 0), 0);
+  setName(); show('home');
+}
+function ingHtml(g) {
+  const n = g.n, many = n >= 2 && n <= 3;
+  const pics = many ? Array(n).fill(`<img src="${im(g.img)}" alt="">`).join('') : `<img src="${im(g.img)}" alt="">` + (n > 3 ? `<span class="times">×${n}</span>` : '');
+  return `<button class="ing" data-a="${g.a}"><span class="pics${many ? ' many' : ''}">${pics}</span><span class="l">${n ? `<b>${n}</b> ` : ''}${g.label}</span></button>`;
+}
+function quest(i) {
+  qi = i; const q = Q[i]; const v = $('#v-quest'); v.style.setProperty('--c', q.color); v.style.setProperty('--soft', q.soft);
+  $('#qn').textContent = 'Квест №' + (i + 1);
+  $('#qdish').innerHTML = `<img src="${im(q.img)}" alt=""><div class="timer"><img src="${im('ic_clock')}" alt="">${q.time}</div>`;
+  $('#qtitle').textContent = q.title; $('#qsub').textContent = q.sub;
+  $('#qings').innerHTML = q.ingr.map(ingHtml).join('');
+  show('quest'); say(q.a, q.title + '. ' + q.sub);
+  // підвантажуємо картинки кроків заздалегідь
+  q.steps.forEach(s => { const p = new Image(); p.src = im(s.img); });
+}
+function step(k) {
+  si = k; const q = Q[qi], s = q.steps[k];
+  $('#v-step').style.setProperty('--c', q.color);
+  $('#dots').innerHTML = q.steps.map((_, j) => `<i class="${j <= k ? 'on' : ''} ${j === k ? 'cur' : ''}"></i>`).join('');
+  $('#card').classList.toggle('mom', s.mom);
+  $('#snum').textContent = k + 1; $('#sart').innerHTML = `<img src="${im(s.img)}" alt="">`; $('#stx').innerHTML = s.text;
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+  $('#next').innerHTML = s.mom ? 'Мама зробила!' : `<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Зробив!`;
+  show('step'); say(s.a, (s.mom ? 'Клич маму! ' : '') + plain(s.text));
+}
+function done() {
+  const q = Q[qi]; $('#dart').innerHTML = `<img src="${im(q.img)}" alt="">`;
+  const cur = S[qi] || {};
+  $('#dstars').innerHTML = [1, 2, 3].map(k => `<button data-s="${k}" class="${k <= (cur.s || 0) ? 'on' : ''}" aria-label="Зірочка ${k}"><img src="${im(k <= (cur.s || 0) ? 'ic_star' : 'ic_star_empty')}" alt=""></button>`).join('');
+  document.querySelectorAll('#faces button').forEach(b => b.classList.toggle('on', +b.dataset.f === cur.f));
+  show('done'); confetti(); say('done', 'Ура! Квест виконано! Розфарбуй зірочки.');
+}
+function dipl() {
+  const n = Q.filter((_, i) => (S[i] || {}).s).length;
+  $('#dgrid').innerHTML = Q.map((_, i) => `<div><img src="${im((S[i] || {}).s ? 'ic_star' : 'ic_star_empty')}" alt=""><span>${i + 1}</span></div>`).join('');
+  $('#dnote').textContent = n === Q.length ? 'Усі квести виконано! Ти справжній кухар!' : `Виконано ${n} з ${Q.length} квестів. Зірочка зафарбується після кожного.`;
+  show('dipl'); if (n === Q.length) { confetti(); say('dipl', 'Ти справжній кухар!'); }
+}
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div'); c.className = 'conf';
+  const col = ['#ffd54f', '#e8641b', '#43a047', '#f48fb1', '#64b5f6'];
+  c.innerHTML = Array.from({length: 60}, (_, i) => `<i style="left:${Math.random() * 100}%;background:${col[i % 5]};animation-delay:${Math.random() * .6}s"></i>`).join('');
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3200);
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.go === 'home') return home();
+  if (t.dataset.q) return quest(+t.dataset.q);
+  if (t.classList.contains('ing')) { t.classList.toggle('ok'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop');
+    if (t.classList.contains('ok')) say(t.dataset.a, t.textContent.trim()); return; }
+  if (t.dataset.s) { const v = +t.dataset.s; S[qi] = Object.assign(S[qi] || {}, {s: v}); save();
+    document.querySelectorAll('#dstars button').forEach(b => { const k = +b.dataset.s; b.querySelector('img').src = im(k <= v ? 'ic_star' : 'ic_star_empty'); b.classList.toggle('on', k <= v); }); return; }
+  if (t.dataset.f) { S[qi] = Object.assign(S[qi] || {}, {f: +t.dataset.f}); if (!S[qi].s) S[qi].s = 1; save();
+    document.querySelectorAll('#faces button').forEach(b => b.classList.toggle('on', b === t)); if (+t.dataset.f === 3) say('yum', 'Смачного!'); return; }
+});
+$('#start').onclick = () => step(0);
+$('#next').onclick = () => si < Q[qi].steps.length - 1 ? step(si + 1) : done();
+$('#sback').onclick = () => si > 0 ? step(si - 1) : quest(qi);
+$('#speak').onclick = () => { const s = Q[qi].steps[si]; const was = voiceOn; voiceOn = true; say(s.a, (s.mom ? 'Клич маму! ' : '') + plain(s.text)); voiceOn = was; };
+$('#heroBtn').onclick = () => say('hello', $('#hello').textContent);
+$('#toDipl').onclick = dipl;
+$('#reset').onclick = () => { S = {}; save(); $('#resetMsg').textContent = 'Зірочки обнулено.'; };
+$('#nameIn').oninput = e => { name = e.target.value.trim().slice(0, 20); store('kq-name', name); setName(); };
+$('#voiceIn').checked = voiceOn;
+$('#voiceIn').onchange = e => { voiceOn = e.target.checked; store('kq-voice', voiceOn); };
+
+// батьківський вхід: утримувати 1,5 с
+const hb = $('#toParents'); let ht = null, h0 = 0;
+const hstop = () => { cancelAnimationFrame(ht); ht = null; hb.style.setProperty('--p', 0); };
+const htick = () => { const p = Math.min(1, (performance.now() - h0) / 1500); hb.style.setProperty('--p', p);
+  if (p >= 1) { hstop(); $('#resetMsg').textContent = ''; show('parents'); } else ht = requestAnimationFrame(htick); };
+hb.addEventListener('pointerdown', e => { e.preventDefault(); h0 = performance.now(); ht = requestAnimationFrame(htick); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hb.addEventListener(ev, hstop));
+hb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') show('parents'); });
+
+// свайп між кроками і стрілки
+let sx = null; const card = $('#card');
+card.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive: true});
+card.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (dx < -60) $('#next').click(); else if (dx > 60) $('#sback').click(); });
+document.addEventListener('keydown', e => { if (!$('#v-step').classList.contains('on')) return;
+  if (e.key === 'ArrowRight') $('#next').click(); if (e.key === 'ArrowLeft') $('#sback').click(); });
+
+// встановлення на робочий стіл
+let deferred = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const ua = navigator.userAgent, ios = !/android/i.test(ua) && (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+function installInfo() {
+  const b = $('#installBtn'), t = $('#installTxt');
+  if (standalone) { b.hidden = true; t.innerHTML = '<span class="ok-msg">Застосунок уже встановлено.</span>'; return; }
+  if (deferred) { b.hidden = false; t.textContent = 'Натисніть кнопку — іконка з’явиться на робочому столі.'; return; }
+  b.hidden = true;
+  t.innerHTML = ios ? 'iPhone / iPad: у Safari натисніть <b>Поділитися</b> (квадрат зі стрілкою) → <b>На початковий екран</b>.'
+    : 'Chrome / Edge: меню <b>⋮</b> → <b>Установити застосунок</b> (або значок у рядку адреси). Mac у Safari: <b>Файл → Додати в Dock</b>.';
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; installInfo(); });
+addEventListener('appinstalled', () => { deferred = null; installInfo(); });
+$('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; installInfo(); };
+installInfo();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+home();
+}
+</script>
+</body></html>

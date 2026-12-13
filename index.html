@@ -141,6 +141,10 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
 .lvcard .bar2{width:100%;height:16px;margin:10px 0 4px}
 .lvsteps{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--mut);gap:2px;flex-wrap:wrap}
 .lvsteps .on{color:var(--ink)}
+.edname{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:3px 12px;font-size:14px;font-weight:900}
+.edname svg{width:16px;height:16px}
+.namebox{background:var(--card);border:3px dashed var(--acc);border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.namebox .field input{font-size:22px}
 .al{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2.5px solid var(--line);border-radius:18px;padding:10px 14px}
 .al input{width:28px;height:28px;accent-color:var(--acc);flex:none;margin-top:2px}
 .al b{font-size:18px}.al p{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mut)}
@@ -156,9 +160,16 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
     <button class="round" id="toDipl" aria-label="Диплом"><img src="img/ic_chef_hat.jpg" alt=""></button>
   </div>
   <div class="hero">
-    <div class="t"><h1>Кулінарні <em>квести</em></h1><p id="hello">Привіт, кухарю! Що готуємо сьогодні?</p></div>
+    <div class="t"><h1>Кулінарні <em>квести</em></h1><p id="hello">Привіт, кухарю! Що готуємо сьогодні?</p>
+      <button class="edname" id="editName"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2.4"/></svg> <span id="editTxt">Ввести ім’я</span></button></div>
     <button id="heroBtn" aria-label="Привітатися"><img src="img/hero.jpg" alt=""></button>
   </div>
+  <form class="namebox" id="nameBox" hidden>
+    <label for="nameHome" class="lbl">Як звати кухаря?</label>
+    <div class="field"><input id="nameHome" maxlength="20" placeholder="Ім’я дитини" autocomplete="off" enterkeyhint="done">
+      <button class="big" type="submit" id="nameOk" style="min-height:52px;font-size:20px">Готово</button></div>
+    <button class="linkbtn" type="button" id="nameLater">Пізніше</button>
+  </form>
   <div class="tabs" id="tabs"><button data-tab="all">Усі страви</button><button data-tab="fav">♥ Мої рецепти</button></div>
   <p class="hidnote" id="hidnote"></p>
   <div class="grid" id="grid"></div>
@@ -360,7 +371,8 @@ function sys(t) {
 
 const show = v => { $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); window.scrollTo(0, 0); };
 const starRow = n => [1, 2, 3].map(k => `<img src="${im(k <= n ? 'ic_star' : 'ic_star_empty')}" alt="">`).join('');
-const setName = () => { $('#hello').textContent = name ? `Привіт, ${name}! Що готуємо сьогодні?` : 'Привіт, кухарю! Що готуємо сьогодні?';
+function nameBox(open) { $('#nameBox').hidden = !open; if (open) { $('#nameHome').value = name; setTimeout(() => $('#nameHome').focus({preventScroll: true}), 50); } }
+const setName = () => { $('#editTxt').textContent = name ? 'Змінити ім’я' : 'Ввести ім’я'; $('#hello').textContent = name ? `Привіт, ${name}! Що готуємо сьогодні?` : 'Привіт, кухарю! Що готуємо сьогодні?';
   $('#dname').textContent = name || 'Юний кухар'; $('#nameIn').value = name; };
 function lvHtml() {
   const i = lvOf(P.xp);
@@ -531,6 +543,10 @@ $('#toDipl').onclick = dipl;
 $('#lvBtn').onclick = awards;
 $('#toAllergy').onclick = allergy;
 $('#reset').onclick = () => { S = {}; save(); P = {xp: 0, runs: {}, clean: 0, yum: 0, seen: []}; saveP(); $('#resetMsg').textContent = 'Зірочки, рівень і наліпки обнулено.'; };
+$('#editName').onclick = () => nameBox($('#nameBox').hidden);
+$('#nameLater').onclick = () => { nameBox(false); store('kq-name-later', true); };
+$('#nameBox').onsubmit = e => { e.preventDefault(); const was = name; name = $('#nameHome').value.trim().slice(0, 20); store('kq-name', name); setName(); nameBox(false);
+  if (name && name !== was) { ding(); confetti(); popEl($('#hello')); } };
 $('#nameIn').oninput = e => { name = e.target.value.trim().slice(0, 20); store('kq-name', name); setName(); };
 $('#voiceIn').checked = voiceOn;
 $('#voiceIn').onchange = e => { voiceOn = e.target.checked; store('kq-voice', voiceOn); };
@@ -577,7 +593,7 @@ addEventListener('hashchange', route);
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 P.seen = P.seen.length ? P.seen : earned(); saveP();
-const startHash = location.hash; home(); route(startHash);
+const startHash = location.hash; home(); if (!name && !load('kq-name-later', false)) nameBox(true); route(startHash);
 }
 </script>
 </body></html>

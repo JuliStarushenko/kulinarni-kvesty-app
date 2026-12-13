@@ -149,6 +149,28 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
 .al input{width:28px;height:28px;accent-color:var(--acc);flex:none;margin-top:2px}
 .al b{font-size:18px}.al p{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mut)}
 .al.on{background:#fff3e0;border-color:var(--acc)}
+.addq{border-style:dashed!important;background:var(--card)!important;align-items:center;justify-content:center;text-align:center!important;min-height:180px}
+.addq .plus{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-size:44px;font-weight:900;display:grid;place-items:center;line-height:1}
+.d.nopic img,.dishbig.nopic img{object-fit:contain!important;padding:12%}
+.letter{width:56px;height:56px;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--acc)}
+.art .icons{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.art .icons img{width:min(30vw,150px);height:min(30vw,150px);object-fit:contain}
+textarea{font:inherit;font-size:16px;font-weight:700;width:100%;padding:10px 12px;border:2.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;resize:vertical}
+.alist{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.arow{display:grid;grid-template-columns:40px minmax(0,1fr) 32px;gap:4px 8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 8px}
+.arow .opt,.arow .tags,.arow .who{grid-column:2/4;justify-self:start}
+.filebtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:2px dashed var(--line);border-radius:16px;padding:8px 14px;font-weight:900;cursor:pointer;background:#fff}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+.arow img,.arow .letter{width:40px;height:40px;object-fit:contain;font-size:20px;flex:none}
+.arow input:not([type]){width:100%;font:inherit;font-weight:800;border:0;border-bottom:2px dashed #ccc;padding:4px;background:none;-webkit-user-select:text;user-select:text}
+.arow textarea{width:100%;border-width:0;padding:4px;font-size:15px}
+.arow.step{align-items:flex-start}.arow.mom{background:var(--mom);border-color:var(--acc);border-style:dashed}
+.arow .num{justify-self:center;width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.arow .who{border:2px solid var(--line);border-radius:16px;padding:4px 10px;font-weight:900;font-size:14px;background:var(--card)}
+.arow.mom .who{background:var(--acc);color:#fff}
+.arow .x{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:900;flex:none}
+.arow .opt{font-size:13px;font-weight:800;display:flex;gap:4px;align-items:center}
+.arow .tags{font-size:12px;font-weight:800;color:var(--acc)}
+.aphoto img{width:80px;height:60px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">
@@ -170,7 +192,7 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
       <button class="big" type="submit" id="nameOk" style="min-height:52px;font-size:20px">Готово</button></div>
     <button class="linkbtn" type="button" id="nameLater">Пізніше</button>
   </form>
-  <div class="tabs" id="tabs"><button data-tab="all">Усі страви</button><button data-tab="fav">♥ Мої рецепти</button></div>
+  <div class="tabs" id="tabs"><button data-tab="all">Усі страви</button><button data-tab="fav">♥ Збережені</button></div>
   <p class="hidnote" id="hidnote"></p>
   <div class="grid" id="grid"></div>
   <button class="big alt hold" id="toParents">Для дорослих · утримуй</button>
@@ -187,6 +209,32 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
   <div class="lbl">Що потрібно? Торкнись, коли знайдеш!</div>
   <div class="ings" id="qings"></div>
   <button class="big" id="start"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg> Почати!</button>
+  <div class="field" id="qadmin" hidden style="justify-content:center"><button class="linkbtn" id="qedit">Змінити рецепт</button><button class="linkbtn" id="qdel">Видалити</button></div>
+</section>
+
+<section class="view" id="v-add">
+  <div class="bar"><button class="round" data-go="home" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 style="font-size:26px" id="addH">Свій рецепт</h2></div>
+  <div class="box">
+    <h3>1. Вставте рецепт</h3>
+    <p class="hidnote" style="margin-bottom:8px">Будь-який текст: з сайту, з нотаток, від бабусі. Продукти — рядками з кількістю, кроки — реченнями або списком. Гаряче, ніж і техніку застосунок віддасть мамі, решту — дитині.</p>
+    <textarea id="araw" rows="9" placeholder="Сирники&#10;&#10;Інгредієнти:&#10;кисломолочний сир — 200 г&#10;1 яйце&#10;2 ст. л. борошна&#10;родзинки (за бажанням)&#10;&#10;Приготування:&#10;1. Розімніть сир виделкою. Додайте яйце й борошно, перемішайте.&#10;2. Сформуйте кульки й сплющте їх.&#10;3. Обсмажте на сковороді з двох боків."></textarea>
+    <label class="filebtn">📄 або виберіть файл .txt<input type="file" id="afile" accept=".txt,text/plain"></label><span class="hidnote" id="afname"></span>
+    <button class="big orange" id="aparse" style="margin-top:10px">Розібрати на кроки</button>
+  </div>
+  <p class="anote" id="amsg" aria-live="polite" style="background:none;border:0;padding:0;color:var(--acc)"></p>
+  <div id="apreview" hidden style="display:flex;flex-direction:column;gap:12px">
+    <div class="box"><h3>2. Назва і фото</h3>
+      <div class="field"><input id="atitle" placeholder="Назва страви" maxlength="40"></div>
+      <div class="field" style="margin-top:8px"><input id="atime" placeholder="Скільки часу, напр. 15 хв" maxlength="14"></div>
+      <label class="filebtn">📷 Фото страви (необов’язково)<input type="file" id="aphoto" accept="image/*"></label><div id="aphotoPrev" class="aphoto"></div>
+    </div>
+    <div class="box"><h3>3. Продукти</h3><p class="hidnote">Малюнок є лише для знайомих продуктів. «Можна без» — продукт приберемо, якщо в ньому алерген.</p>
+      <div id="aings" class="alist"></div><button class="linkbtn" id="aaddIng">+ продукт</button></div>
+    <div class="box"><h3>4. Кроки</h3><p class="hidnote" id="asum2"></p>
+      <div id="asteps" class="alist"></div><button class="linkbtn" id="aaddStep">+ крок</button></div>
+    <button class="big" id="asave"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Зберегти квест</button>
+    <p class="note">Ваші рецепти зберігаються лише на цьому пристрої.</p>
+  </div>
 </section>
 
 <section class="view" id="v-step">
@@ -289,7 +337,8 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
 </div>
 <script>
 {
-const Q = [{"title": "Омлет у чашці", "sub": "Пухнастий сніданок за 5 хвилин", "time": "5 хв", "color": "#ffd54f", "soft": "#fff8e1", "img": "dish0", "ingr": [{"img": "ic_egg", "n": 1, "label": "яйце", "a": "q0_i0", "al": ["egg"], "opt": false}, {"img": "ic_milk", "n": 0, "label": "2 ложки молока", "a": "q0_i1", "al": ["milk"], "opt": true}, {"img": "ic_grated", "n": 0, "label": "жменька сиру", "a": "q0_i2", "al": ["milk"], "opt": true}, {"img": "ic_salt", "n": 0, "label": "щіпка солі", "a": "q0_i3", "al": [], "opt": true}], "steps": [{"img": "step0_0", "text": "Розбий <b>1 яйце</b> в чашку. Тук-тук!", "mom": false, "a": "q0_s0", "need": null, "tap": 0}, {"img": "step0_1", "text": "Додай <b>2 ложки</b> молока", "mom": false, "a": "q0_s1", "need": 1, "tap": 0}, {"img": "step0_2", "text": "Мама додає щіпку солі", "mom": true, "a": "q0_s2", "need": 3, "tap": 0}, {"img": "step0_3", "text": "Перемішай виделкою. Рахуй до <b>10</b>!", "mom": false, "a": "q0_s3", "need": null, "tap": 10}, {"img": "step0_4", "text": "Посип зверху сиром", "mom": false, "a": "q0_s4", "need": 2, "tap": 0}, {"img": "step0_5", "text": "Мама гріє в мікрохвильовці <b>1 хв</b>. Подуй — і смакуй!", "mom": true, "a": "q0_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_shell", "text": "Викинь шкаралупу в смітник", "a": "c_shell"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q0"}, {"title": "Бананові оладки", "sub": "Лише 2 продукти!", "time": "10 хв", "color": "#ffb74d", "soft": "#fff3e0", "img": "dish1", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q1_i0", "al": [], "opt": false}, {"img": "ic_egg", "n": 1, "label": "яйце", "a": "q1_i1", "al": ["egg"], "opt": false}], "steps": [{"img": "step1_0", "text": "Почисти банан", "mom": false, "a": "q1_s0", "need": null, "tap": 0}, {"img": "step1_1", "text": "Поклади банан у миску", "mom": false, "a": "q1_s1", "need": null, "tap": 0}, {"img": "step1_2", "text": "Розімни виделкою. Тисни сильно!", "mom": false, "a": "q1_s2", "need": null, "tap": 10}, {"img": "step1_3", "text": "Розбий яйце в миску", "mom": false, "a": "q1_s3", "need": null, "tap": 0}, {"img": "step1_4", "text": "Перемішай, щоб було як кашка", "mom": false, "a": "q1_s4", "need": null, "tap": 10}, {"img": "step1_5", "text": "Мама смажить оладки на сковорідці", "mom": true, "a": "q1_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q1"}, {"title": "Бутерброд-смайлик", "sub": "Зроби їжу, яка тобі всміхається", "time": "5 хв", "color": "#a5d6a7", "soft": "#f1f8e9", "img": "dish2", "ingr": [{"img": "ic_bread", "n": 1, "label": "скибка хліба", "a": "q2_i0", "al": ["gluten"], "opt": false}, {"img": "ic_cream_cheese", "n": 0, "label": "1 ложка сиру", "a": "q2_i1", "al": ["milk"], "opt": true}, {"img": "ic_cucumber", "n": 2, "label": "кружечки огірка", "a": "q2_i2", "al": [], "opt": false}, {"img": "ic_tomato", "n": 1, "label": "помідорка", "a": "q2_i3", "al": [], "opt": true}, {"img": "ic_pepper", "n": 1, "label": "смужка перцю", "a": "q2_i4", "al": [], "opt": true}], "steps": [{"img": "step2_0", "text": "Мама нарізає овочі", "mom": true, "a": "q2_s0", "need": null, "tap": 0}, {"img": "step2_1", "text": "Намаж сир на хліб ложкою", "mom": false, "a": "q2_s1", "need": 1, "tap": 0}, {"img": "step2_2", "text": "Поклади <b>2 очі</b> з огірка", "mom": false, "a": "q2_s2", "need": null, "tap": 0}, {"img": "step2_3", "text": "Поклади носик-помідорку", "mom": false, "a": "q2_s3", "need": 3, "tap": 0}, {"img": "step2_4", "text": "Зроби усмішку з перцю", "mom": false, "a": "q2_s4", "need": 4, "tap": 0}, {"img": "step2_5", "text": "Усміхнись бутерброду — і з'їж його!", "mom": false, "a": "q2_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q2"}, {"title": "Фруктові шашлички", "sub": "Нанизуй, як намистинки", "time": "10 хв", "color": "#f48fb1", "soft": "#fce4ec", "img": "dish3", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q3_i0", "al": [], "opt": false}, {"img": "ic_strawberry", "n": 5, "label": "полуничок", "a": "q3_i1", "al": ["berries"], "opt": true}, {"img": "ic_grapes", "n": 0, "label": "гроно винограду", "a": "q3_i2", "al": [], "opt": true}, {"img": "ic_skewer", "n": 0, "label": "шпажки без гостряка", "a": "q3_i3", "al": [], "opt": false}], "steps": [{"img": "step3_0", "text": "Почисти банан", "mom": false, "a": "q3_s0", "need": null, "tap": 0}, {"img": "step3_1", "text": "Поріж банан пластиковим ножиком", "mom": false, "a": "q3_s1", "need": null, "tap": 0}, {"img": "step3_2", "text": "Мама ріже виноград навпіл", "mom": true, "a": "q3_s2", "need": 2, "tap": 0}, {"img": "step3_3", "text": "Нанизуй фрукти по черзі", "mom": false, "a": "q3_s3", "need": null, "tap": 0}, {"img": "step3_4", "text": "Повтори: банан, полуниця, виноград!", "mom": false, "a": "q3_s4", "need": 1, "tap": 0}, {"img": "step3_5", "text": "Виклади на тарілку і пригости всіх", "mom": false, "a": "q3_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q3"}, {"title": "Йогуртова склянка", "sub": "Шар за шаром — як веселка", "time": "5 хв", "color": "#ce93d8", "soft": "#f3e5f5", "img": "dish4", "ingr": [{"img": "ic_yogurt", "n": 1, "label": "йогурт", "a": "q4_i0", "al": ["milk"], "opt": false}, {"img": "ic_oats", "n": 0, "label": "пластівці / гранола", "a": "q4_i1", "al": ["gluten"], "opt": true}, {"img": "ic_strawberry", "n": 0, "label": "ягідки", "a": "q4_i2", "al": ["berries"], "opt": true}, {"img": "ic_honey", "n": 0, "label": "трошки меду", "a": "q4_i3", "al": ["honey"], "opt": true}], "steps": [{"img": "step4_0", "text": "Поклади <b>2 ложки</b> йогурту в склянку", "mom": false, "a": "q4_s0", "need": null, "tap": 0}, {"img": "step4_1", "text": "Насип жменьку пластівців", "mom": false, "a": "q4_s1", "need": 1, "tap": 0}, {"img": "step4_2", "text": "Поклади ягідки", "mom": false, "a": "q4_s2", "need": 2, "tap": 0}, {"img": "step4_3", "text": "Ще йогурт зверху!", "mom": false, "a": "q4_s3", "need": null, "tap": 0}, {"img": "step4_4", "text": "Мама поливає трошки меду", "mom": true, "a": "q4_s4", "need": 3, "tap": 0}, {"img": "step4_5", "text": "Бери ложку — і смакуй!", "mom": false, "a": "q4_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q4"}, {"title": "Чарівна нічна каша", "sub": "Готуєш увечері — їси вранці", "time": "5 хв + ніч", "color": "#90caf9", "soft": "#e3f2fd", "img": "dish5", "ingr": [{"img": "ic_oats", "n": 0, "label": "4 ложки пластівців", "a": "q5_i0", "al": ["gluten"], "opt": false}, {"img": "ic_milk", "n": 0, "label": "молоко", "a": "q5_i1", "al": ["milk"], "opt": false}, {"img": "ic_banana", "n": 0, "label": "пів банана", "a": "q5_i2", "al": [], "opt": true}, {"img": "ic_jar", "n": 1, "label": "баночка з кришкою", "a": "q5_i3", "al": [], "opt": false}], "steps": [{"img": "step5_0", "text": "Насип <b>4 ложки</b> пластівців у баночку", "mom": false, "a": "q5_s0", "need": null, "tap": 0}, {"img": "step5_1", "text": "Мама наливає молоко", "mom": true, "a": "q5_s1", "need": null, "tap": 0}, {"img": "step5_2", "text": "Розімни шматочок банана", "mom": false, "a": "q5_s2", "need": 2, "tap": 10}, {"img": "step5_3", "text": "Додай банан і перемішай", "mom": false, "a": "q5_s3", "need": 2, "tap": 0}, {"img": "step5_4", "text": "Закрий кришку і постав у холодильник", "mom": false, "a": "q5_s4", "need": null, "tap": 0}, {"img": "step5_5", "text": "Вранці каша готова! Смачного!", "mom": false, "a": "q5_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q5"}, {"title": "Піца на тості", "sub": "Маленька піца для великого кухаря", "time": "10 хв", "color": "#ef9a9a", "soft": "#ffebee", "img": "dish6", "ingr": [{"img": "ic_bread", "n": 1, "label": "тост", "a": "q6_i0", "al": ["gluten"], "opt": false}, {"img": "ic_ketchup", "n": 0, "label": "1 ложка соусу", "a": "q6_i1", "al": [], "opt": false}, {"img": "ic_grated", "n": 0, "label": "жменька сиру", "a": "q6_i2", "al": ["milk"], "opt": true}, {"img": "ic_ham", "n": 0, "label": "шинка", "a": "q6_i3", "al": [], "opt": true}, {"img": "ic_corn", "n": 0, "label": "кукурудза", "a": "q6_i4", "al": [], "opt": true}], "steps": [{"img": "step6_0", "text": "Намаж соус ложкою на тост", "mom": false, "a": "q6_s0", "need": null, "tap": 0}, {"img": "step6_1", "text": "Поклади шматочки шинки", "mom": false, "a": "q6_s1", "need": 3, "tap": 0}, {"img": "step6_2", "text": "Насип кукурудзу", "mom": false, "a": "q6_s2", "need": 4, "tap": 0}, {"img": "step6_3", "text": "Посип сиром — побільше!", "mom": false, "a": "q6_s3", "need": 2, "tap": 0}, {"img": "step6_4", "text": "Мама запікає піцу в духовці", "mom": true, "a": "q6_s4", "need": null, "tap": 0}, {"img": "step6_5", "text": "Почекай, поки охолоне, і їж!", "mom": false, "a": "q6_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q6"}, {"title": "Рожевий смузі", "sub": "Вітамінний коктейль-бульбашка", "time": "5 хв", "color": "#f8bbd0", "soft": "#fce4ec", "img": "dish7", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q7_i0", "al": [], "opt": false}, {"img": "ic_strawberry", "n": 5, "label": "полуничок", "a": "q7_i1", "al": ["berries"], "opt": false}, {"img": "ic_milk", "n": 0, "label": "1 склянка молока", "a": "q7_i2", "al": ["milk"], "opt": false}], "steps": [{"img": "step7_0", "text": "Почисти банан", "mom": false, "a": "q7_s0", "need": null, "tap": 0}, {"img": "step7_1", "text": "Поламай банан руками в блендер", "mom": false, "a": "q7_s1", "need": null, "tap": 0}, {"img": "step7_2", "text": "Кинь <b>5 полуничок</b>. Рахуй: 1, 2, 3, 4, 5!", "mom": false, "a": "q7_s2", "need": null, "tap": 5}, {"img": "step7_3", "text": "Мама наливає молоко", "mom": true, "a": "q7_s3", "need": null, "tap": 0}, {"img": "step7_4", "text": "Натисни кнопку разом з мамою. Ж-ж-ж!", "mom": true, "a": "q7_s4", "need": null, "tap": 0}, {"img": "step7_5", "text": "Налий у склянку, візьми трубочку — пий!", "mom": false, "a": "q7_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q7"}, {"title": "Зелений тост", "sub": "Авокадо, яке треба розім'яти", "time": "10 хв", "color": "#c5e1a5", "soft": "#f1f8e9", "img": "dish8", "ingr": [{"img": "ic_bread", "n": 1, "label": "скибка хліба", "a": "q8_i0", "al": ["gluten"], "opt": false}, {"img": "ic_avocado", "n": 1, "label": "авокадо", "a": "q8_i1", "al": [], "opt": false}, {"img": "ic_tomato", "n": 0, "label": "помідорки черрі", "a": "q8_i2", "al": [], "opt": true}], "steps": [{"img": "step8_0", "text": "Мама розрізає авокадо і виймає кісточку", "mom": true, "a": "q8_s0", "need": null, "tap": 0}, {"img": "step8_1", "text": "Вибери м'якуш ложкою в миску", "mom": false, "a": "q8_s1", "need": null, "tap": 0}, {"img": "step8_2", "text": "Розімни виделкою. Тисни <b>10</b> разів!", "mom": false, "a": "q8_s2", "need": null, "tap": 10}, {"img": "step8_3", "text": "Намаж зелену пасту на хліб", "mom": false, "a": "q8_s3", "need": null, "tap": 0}, {"img": "step8_4", "text": "Прикрась помідорками, які розрізала мама", "mom": false, "a": "q8_s4", "need": 2, "tap": 0}, {"img": "step8_5", "text": "Хрум! Смачного!", "mom": false, "a": "q8_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q8"}, {"title": "Яблучні пончики", "sub": "Пончик, який росте на дереві", "time": "10 хв", "color": "#ef9a9a", "soft": "#ffebee", "img": "dish9", "ingr": [{"img": "ic_apple", "n": 1, "label": "яблуко", "a": "q9_i0", "al": [], "opt": false}, {"img": "ic_peanut_butter", "n": 0, "label": "арахісова паста", "a": "q9_i1", "al": ["peanut"], "opt": false}, {"img": "ic_oats", "n": 0, "label": "пластівці", "a": "q9_i2", "al": ["gluten"], "opt": true}, {"img": "ic_raisins", "n": 0, "label": "родзинки", "a": "q9_i3", "al": [], "opt": true}], "steps": [{"img": "step9_0", "text": "Мама виймає серединку і ріже яблуко на колечка", "mom": true, "a": "q9_s0", "need": null, "tap": 0}, {"img": "step9_1", "text": "Намаж колечко тоненько пастою", "mom": false, "a": "q9_s1", "need": null, "tap": 0}, {"img": "step9_2", "text": "Посип пластівцями", "mom": false, "a": "q9_s2", "need": 2, "tap": 0}, {"img": "step9_3", "text": "Прикрась родзинками", "mom": false, "a": "q9_s3", "need": 3, "tap": 0}, {"img": "step9_4", "text": "Виклади пончики на тарілку", "mom": false, "a": "q9_s4", "need": null, "tap": 0}, {"img": "step9_5", "text": "Кусь! Смачного!", "mom": false, "a": "q9_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q9"}, {"title": "Салат-веселка", "sub": "Фрукти всіх кольорів у мисці", "time": "10 хв", "color": "#ffcc80", "soft": "#fff3e0", "img": "dish10", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q10_i0", "al": [], "opt": false}, {"img": "ic_apple", "n": 1, "label": "яблуко", "a": "q10_i1", "al": [], "opt": true}, {"img": "ic_grapes", "n": 0, "label": "виноград", "a": "q10_i2", "al": [], "opt": true}, {"img": "ic_orange", "n": 1, "label": "мандаринка", "a": "q10_i3", "al": ["citrus"], "opt": true}, {"img": "ic_yogurt", "n": 0, "label": "йогурт", "a": "q10_i4", "al": ["milk"], "opt": true}], "steps": [{"img": "step10_0", "text": "Мама ріже яблуко, а виноград — на половинки", "mom": true, "a": "q10_s0", "need": null, "tap": 0}, {"img": "step10_1", "text": "Почисти банан і поріж пластиковим ножиком", "mom": false, "a": "q10_s1", "need": null, "tap": 0}, {"img": "step10_2", "text": "Почисти мандаринку і розбери на часточки", "mom": false, "a": "q10_s2", "need": 3, "tap": 0}, {"img": "step10_3", "text": "Склади все в миску", "mom": false, "a": "q10_s3", "need": null, "tap": 0}, {"img": "step10_4", "text": "Полий йогуртом", "mom": false, "a": "q10_s4", "need": 4, "tap": 0}, {"img": "step10_5", "text": "Обережно перемішай — і смакуй!", "mom": false, "a": "q10_s5", "need": null, "tap": 5}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q10"}, {"title": "Олівці з хумусом", "sub": "Хрусткі овочеві палички", "time": "10 хв", "color": "#ffe082", "soft": "#fffde7", "img": "dish11", "ingr": [{"img": "ic_carrot", "n": 1, "label": "морквина", "a": "q11_i0", "al": [], "opt": true}, {"img": "ic_cucumber", "n": 1, "label": "огірок", "a": "q11_i1", "al": [], "opt": true}, {"img": "ic_pepper", "n": 1, "label": "солодкий перець", "a": "q11_i2", "al": [], "opt": true}, {"img": "ic_hummus", "n": 0, "label": "хумус", "a": "q11_i3", "al": ["sesame"], "opt": false}], "steps": [{"img": "step11_0", "text": "Помий овочі під водою", "mom": false, "a": "q11_s0", "need": null, "tap": 0}, {"img": "step11_1", "text": "Мама ріже овочі на палички", "mom": true, "a": "q11_s1", "need": null, "tap": 0}, {"img": "step11_2", "text": "Постав палички в склянку, як олівці", "mom": false, "a": "q11_s2", "need": null, "tap": 0}, {"img": "step11_3", "text": "Поклади хумус у мисочку", "mom": false, "a": "q11_s3", "need": null, "tap": 0}, {"img": "step11_4", "text": "Макай паличку і хрумкай! Хрум-хрум!", "mom": false, "a": "q11_s4", "need": null, "tap": 5}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q11"}, {"title": "Равлики з лаваша", "sub": "Скрути рулет — вийдуть равлики", "time": "10 хв", "color": "#b39ddb", "soft": "#ede7f6", "img": "dish12", "ingr": [{"img": "ic_lavash", "n": 1, "label": "лаваш", "a": "q12_i0", "al": ["gluten"], "opt": false}, {"img": "ic_cream_cheese", "n": 0, "label": "вершковий сир", "a": "q12_i1", "al": ["milk"], "opt": false}, {"img": "ic_ham", "n": 0, "label": "шинка", "a": "q12_i2", "al": [], "opt": true}, {"img": "ic_cucumber", "n": 0, "label": "огірок", "a": "q12_i3", "al": [], "opt": true}], "steps": [{"img": "step12_0", "text": "Розстели лаваш на дошці", "mom": false, "a": "q12_s0", "need": null, "tap": 0}, {"img": "step12_1", "text": "Намаж сир по всьому лавашу", "mom": false, "a": "q12_s1", "need": null, "tap": 0}, {"img": "step12_2", "text": "Поклади шинку", "mom": false, "a": "q12_s2", "need": 2, "tap": 0}, {"img": "step12_3", "text": "Поклади смужки огірка, які нарізала мама", "mom": false, "a": "q12_s3", "need": 3, "tap": 0}, {"img": "step12_4", "text": "Скрути щільно-щільно в рулет", "mom": false, "a": "q12_s4", "need": null, "tap": 0}, {"img": "step12_5", "text": "Мама ріже рулет на равликів", "mom": true, "a": "q12_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q12"}, {"title": "Яйце-мишка", "sub": "Мишка, яку можна з'їсти", "time": "15 хв", "color": "#fff59d", "soft": "#fffde7", "img": "dish13", "ingr": [{"img": "ic_egg", "n": 1, "label": "яйце", "a": "q13_i0", "al": ["egg"], "opt": false}, {"img": "ic_cheese", "n": 0, "label": "скибочка сиру", "a": "q13_i1", "al": ["milk"], "opt": true}, {"img": "ic_raisins", "n": 0, "label": "родзинки", "a": "q13_i2", "al": [], "opt": true}], "steps": [{"img": "step13_0", "text": "Мама варить яйце <b>10 хв</b> і остуджує у воді", "mom": true, "a": "q13_s0", "need": null, "tap": 0}, {"img": "step13_1", "text": "Покатай яйце по столу — хрусь! Почисти шкаралупу", "mom": false, "a": "q13_s1", "need": null, "tap": 5}, {"img": "step13_2", "text": "Мама розрізає яйце навпіл", "mom": true, "a": "q13_s2", "need": null, "tap": 0}, {"img": "step13_3", "text": "Поклади половинки жовтком донизу", "mom": false, "a": "q13_s3", "need": null, "tap": 0}, {"img": "step13_4", "text": "Встав вушка з сиру", "mom": false, "a": "q13_s4", "need": 1, "tap": 0}, {"img": "step13_5", "text": "Зроби оченята з родзинок", "mom": false, "a": "q13_s5", "need": 2, "tap": 0}], "clean": [{"img": "ic_shell", "text": "Викинь шкаралупу в смітник", "a": "c_shell"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q13"}, {"title": "Фруктовий лід", "sub": "Морозиво, яке ти зробив сам", "time": "10 хв + ніч", "color": "#80deea", "soft": "#e0f7fa", "img": "dish14", "ingr": [{"img": "ic_yogurt", "n": 0, "label": "йогурт", "a": "q14_i0", "al": ["milk"], "opt": true}, {"img": "ic_banana", "n": 1, "label": "банан", "a": "q14_i1", "al": [], "opt": false}, {"img": "ic_strawberry", "n": 0, "label": "ягідки", "a": "q14_i2", "al": ["berries"], "opt": true}, {"img": "ic_honey", "n": 0, "label": "трошки меду", "a": "q14_i3", "al": ["honey"], "opt": true}, {"img": "ic_mold", "n": 1, "label": "формочки", "a": "q14_i4", "al": [], "opt": false}], "steps": [{"img": "step14_0", "text": "Розімни банан у мисці", "mom": false, "a": "q14_s0", "need": null, "tap": 10}, {"img": "step14_1", "text": "Додай йогурт і перемішай", "mom": false, "a": "q14_s1", "need": 0, "tap": 0}, {"img": "step14_2", "text": "Кинь ягідки", "mom": false, "a": "q14_s2", "need": 2, "tap": 0}, {"img": "step14_3", "text": "Мама додає трошки меду", "mom": true, "a": "q14_s3", "need": 3, "tap": 0}, {"img": "step14_4", "text": "Розклади ложкою у формочки", "mom": false, "a": "q14_s4", "need": null, "tap": 0}, {"img": "step14_5", "text": "Постав у морозилку на ніч. Вранці — морозиво!", "mom": false, "a": "q14_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q14"}, {"title": "Сирні кульки", "sub": "Скачай кульки долоньками", "time": "15 хв", "color": "#fff176", "soft": "#fffde7", "img": "dish15", "ingr": [{"img": "ic_cottage", "n": 0, "label": "кисломолочний сир", "a": "q15_i0", "al": ["milk"], "opt": false}, {"img": "ic_banana", "n": 1, "label": "банан", "a": "q15_i1", "al": [], "opt": false}, {"img": "ic_coconut", "n": 0, "label": "кокосова стружка", "a": "q15_i2", "al": ["nuts"], "opt": true}], "steps": [{"img": "step15_0", "text": "Поклади сир у миску", "mom": false, "a": "q15_s0", "need": null, "tap": 0}, {"img": "step15_1", "text": "Додай банан і розімни виделкою", "mom": false, "a": "q15_s1", "need": null, "tap": 0}, {"img": "step15_2", "text": "Помий руки і скачай кульки долоньками", "mom": false, "a": "q15_s2", "need": null, "tap": 5}, {"img": "step15_3", "text": "Обваляй кульки в кокосовій стружці", "mom": false, "a": "q15_s3", "need": 2, "tap": 0}, {"img": "step15_4", "text": "Виклади кульки на тарілку", "mom": false, "a": "q15_s4", "need": null, "tap": 0}, {"img": "step15_5", "text": "Мама ставить їх у холодильник на <b>20 хв</b>. Смачного!", "mom": true, "a": "q15_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q15"}];
+const BUILT = [{"title": "Омлет у чашці", "sub": "Пухнастий сніданок за 5 хвилин", "time": "5 хв", "color": "#ffd54f", "soft": "#fff8e1", "img": "dish0", "ingr": [{"img": "ic_egg", "n": 1, "label": "яйце", "a": "q0_i0", "al": ["egg"], "opt": false}, {"img": "ic_milk", "n": 0, "label": "2 ложки молока", "a": "q0_i1", "al": ["milk"], "opt": true}, {"img": "ic_grated", "n": 0, "label": "жменька сиру", "a": "q0_i2", "al": ["milk"], "opt": true}, {"img": "ic_salt", "n": 0, "label": "щіпка солі", "a": "q0_i3", "al": [], "opt": true}], "steps": [{"img": "step0_0", "text": "Розбий <b>1 яйце</b> в чашку. Тук-тук!", "mom": false, "a": "q0_s0", "need": null, "tap": 0}, {"img": "step0_1", "text": "Додай <b>2 ложки</b> молока", "mom": false, "a": "q0_s1", "need": 1, "tap": 0}, {"img": "step0_2", "text": "Мама додає щіпку солі", "mom": true, "a": "q0_s2", "need": 3, "tap": 0}, {"img": "step0_3", "text": "Перемішай виделкою. Рахуй до <b>10</b>!", "mom": false, "a": "q0_s3", "need": null, "tap": 10}, {"img": "step0_4", "text": "Посип зверху сиром", "mom": false, "a": "q0_s4", "need": 2, "tap": 0}, {"img": "step0_5", "text": "Мама гріє в мікрохвильовці <b>1 хв</b>. Подуй — і смакуй!", "mom": true, "a": "q0_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_shell", "text": "Викинь шкаралупу в смітник", "a": "c_shell"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q0"}, {"title": "Бананові оладки", "sub": "Лише 2 продукти!", "time": "10 хв", "color": "#ffb74d", "soft": "#fff3e0", "img": "dish1", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q1_i0", "al": [], "opt": false}, {"img": "ic_egg", "n": 1, "label": "яйце", "a": "q1_i1", "al": ["egg"], "opt": false}], "steps": [{"img": "step1_0", "text": "Почисти банан", "mom": false, "a": "q1_s0", "need": null, "tap": 0}, {"img": "step1_1", "text": "Поклади банан у миску", "mom": false, "a": "q1_s1", "need": null, "tap": 0}, {"img": "step1_2", "text": "Розімни виделкою. Тисни сильно!", "mom": false, "a": "q1_s2", "need": null, "tap": 10}, {"img": "step1_3", "text": "Розбий яйце в миску", "mom": false, "a": "q1_s3", "need": null, "tap": 0}, {"img": "step1_4", "text": "Перемішай, щоб було як кашка", "mom": false, "a": "q1_s4", "need": null, "tap": 10}, {"img": "step1_5", "text": "Мама смажить оладки на сковорідці", "mom": true, "a": "q1_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q1"}, {"title": "Бутерброд-смайлик", "sub": "Зроби їжу, яка тобі всміхається", "time": "5 хв", "color": "#a5d6a7", "soft": "#f1f8e9", "img": "dish2", "ingr": [{"img": "ic_bread", "n": 1, "label": "скибка хліба", "a": "q2_i0", "al": ["gluten"], "opt": false}, {"img": "ic_cream_cheese", "n": 0, "label": "1 ложка сиру", "a": "q2_i1", "al": ["milk"], "opt": true}, {"img": "ic_cucumber", "n": 2, "label": "кружечки огірка", "a": "q2_i2", "al": [], "opt": false}, {"img": "ic_tomato", "n": 1, "label": "помідорка", "a": "q2_i3", "al": [], "opt": true}, {"img": "ic_pepper", "n": 1, "label": "смужка перцю", "a": "q2_i4", "al": [], "opt": true}], "steps": [{"img": "step2_0", "text": "Мама нарізає овочі", "mom": true, "a": "q2_s0", "need": null, "tap": 0}, {"img": "step2_1", "text": "Намаж сир на хліб ложкою", "mom": false, "a": "q2_s1", "need": 1, "tap": 0}, {"img": "step2_2", "text": "Поклади <b>2 очі</b> з огірка", "mom": false, "a": "q2_s2", "need": null, "tap": 0}, {"img": "step2_3", "text": "Поклади носик-помідорку", "mom": false, "a": "q2_s3", "need": 3, "tap": 0}, {"img": "step2_4", "text": "Зроби усмішку з перцю", "mom": false, "a": "q2_s4", "need": 4, "tap": 0}, {"img": "step2_5", "text": "Усміхнись бутерброду — і з'їж його!", "mom": false, "a": "q2_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q2"}, {"title": "Фруктові шашлички", "sub": "Нанизуй, як намистинки", "time": "10 хв", "color": "#f48fb1", "soft": "#fce4ec", "img": "dish3", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q3_i0", "al": [], "opt": false}, {"img": "ic_strawberry", "n": 5, "label": "полуничок", "a": "q3_i1", "al": ["berries"], "opt": true}, {"img": "ic_grapes", "n": 0, "label": "гроно винограду", "a": "q3_i2", "al": [], "opt": true}, {"img": "ic_skewer", "n": 0, "label": "шпажки без гостряка", "a": "q3_i3", "al": [], "opt": false}], "steps": [{"img": "step3_0", "text": "Почисти банан", "mom": false, "a": "q3_s0", "need": null, "tap": 0}, {"img": "step3_1", "text": "Поріж банан пластиковим ножиком", "mom": false, "a": "q3_s1", "need": null, "tap": 0}, {"img": "step3_2", "text": "Мама ріже виноград навпіл", "mom": true, "a": "q3_s2", "need": 2, "tap": 0}, {"img": "step3_3", "text": "Нанизуй фрукти по черзі", "mom": false, "a": "q3_s3", "need": null, "tap": 0}, {"img": "step3_4", "text": "Повтори: банан, полуниця, виноград!", "mom": false, "a": "q3_s4", "need": 1, "tap": 0}, {"img": "step3_5", "text": "Виклади на тарілку і пригости всіх", "mom": false, "a": "q3_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q3"}, {"title": "Йогуртова склянка", "sub": "Шар за шаром — як веселка", "time": "5 хв", "color": "#ce93d8", "soft": "#f3e5f5", "img": "dish4", "ingr": [{"img": "ic_yogurt", "n": 1, "label": "йогурт", "a": "q4_i0", "al": ["milk"], "opt": false}, {"img": "ic_oats", "n": 0, "label": "пластівці / гранола", "a": "q4_i1", "al": ["gluten"], "opt": true}, {"img": "ic_strawberry", "n": 0, "label": "ягідки", "a": "q4_i2", "al": ["berries"], "opt": true}, {"img": "ic_honey", "n": 0, "label": "трошки меду", "a": "q4_i3", "al": ["honey"], "opt": true}], "steps": [{"img": "step4_0", "text": "Поклади <b>2 ложки</b> йогурту в склянку", "mom": false, "a": "q4_s0", "need": null, "tap": 0}, {"img": "step4_1", "text": "Насип жменьку пластівців", "mom": false, "a": "q4_s1", "need": 1, "tap": 0}, {"img": "step4_2", "text": "Поклади ягідки", "mom": false, "a": "q4_s2", "need": 2, "tap": 0}, {"img": "step4_3", "text": "Ще йогурт зверху!", "mom": false, "a": "q4_s3", "need": null, "tap": 0}, {"img": "step4_4", "text": "Мама поливає трошки меду", "mom": true, "a": "q4_s4", "need": 3, "tap": 0}, {"img": "step4_5", "text": "Бери ложку — і смакуй!", "mom": false, "a": "q4_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q4"}, {"title": "Чарівна нічна каша", "sub": "Готуєш увечері — їси вранці", "time": "5 хв + ніч", "color": "#90caf9", "soft": "#e3f2fd", "img": "dish5", "ingr": [{"img": "ic_oats", "n": 0, "label": "4 ложки пластівців", "a": "q5_i0", "al": ["gluten"], "opt": false}, {"img": "ic_milk", "n": 0, "label": "молоко", "a": "q5_i1", "al": ["milk"], "opt": false}, {"img": "ic_banana", "n": 0, "label": "пів банана", "a": "q5_i2", "al": [], "opt": true}, {"img": "ic_jar", "n": 1, "label": "баночка з кришкою", "a": "q5_i3", "al": [], "opt": false}], "steps": [{"img": "step5_0", "text": "Насип <b>4 ложки</b> пластівців у баночку", "mom": false, "a": "q5_s0", "need": null, "tap": 0}, {"img": "step5_1", "text": "Мама наливає молоко", "mom": true, "a": "q5_s1", "need": null, "tap": 0}, {"img": "step5_2", "text": "Розімни шматочок банана", "mom": false, "a": "q5_s2", "need": 2, "tap": 10}, {"img": "step5_3", "text": "Додай банан і перемішай", "mom": false, "a": "q5_s3", "need": 2, "tap": 0}, {"img": "step5_4", "text": "Закрий кришку і постав у холодильник", "mom": false, "a": "q5_s4", "need": null, "tap": 0}, {"img": "step5_5", "text": "Вранці каша готова! Смачного!", "mom": false, "a": "q5_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q5"}, {"title": "Піца на тості", "sub": "Маленька піца для великого кухаря", "time": "10 хв", "color": "#ef9a9a", "soft": "#ffebee", "img": "dish6", "ingr": [{"img": "ic_bread", "n": 1, "label": "тост", "a": "q6_i0", "al": ["gluten"], "opt": false}, {"img": "ic_ketchup", "n": 0, "label": "1 ложка соусу", "a": "q6_i1", "al": [], "opt": false}, {"img": "ic_grated", "n": 0, "label": "жменька сиру", "a": "q6_i2", "al": ["milk"], "opt": true}, {"img": "ic_ham", "n": 0, "label": "шинка", "a": "q6_i3", "al": [], "opt": true}, {"img": "ic_corn", "n": 0, "label": "кукурудза", "a": "q6_i4", "al": [], "opt": true}], "steps": [{"img": "step6_0", "text": "Намаж соус ложкою на тост", "mom": false, "a": "q6_s0", "need": null, "tap": 0}, {"img": "step6_1", "text": "Поклади шматочки шинки", "mom": false, "a": "q6_s1", "need": 3, "tap": 0}, {"img": "step6_2", "text": "Насип кукурудзу", "mom": false, "a": "q6_s2", "need": 4, "tap": 0}, {"img": "step6_3", "text": "Посип сиром — побільше!", "mom": false, "a": "q6_s3", "need": 2, "tap": 0}, {"img": "step6_4", "text": "Мама запікає піцу в духовці", "mom": true, "a": "q6_s4", "need": null, "tap": 0}, {"img": "step6_5", "text": "Почекай, поки охолоне, і їж!", "mom": false, "a": "q6_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q6"}, {"title": "Рожевий смузі", "sub": "Вітамінний коктейль-бульбашка", "time": "5 хв", "color": "#f8bbd0", "soft": "#fce4ec", "img": "dish7", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q7_i0", "al": [], "opt": false}, {"img": "ic_strawberry", "n": 5, "label": "полуничок", "a": "q7_i1", "al": ["berries"], "opt": false}, {"img": "ic_milk", "n": 0, "label": "1 склянка молока", "a": "q7_i2", "al": ["milk"], "opt": false}], "steps": [{"img": "step7_0", "text": "Почисти банан", "mom": false, "a": "q7_s0", "need": null, "tap": 0}, {"img": "step7_1", "text": "Поламай банан руками в блендер", "mom": false, "a": "q7_s1", "need": null, "tap": 0}, {"img": "step7_2", "text": "Кинь <b>5 полуничок</b>. Рахуй: 1, 2, 3, 4, 5!", "mom": false, "a": "q7_s2", "need": null, "tap": 5}, {"img": "step7_3", "text": "Мама наливає молоко", "mom": true, "a": "q7_s3", "need": null, "tap": 0}, {"img": "step7_4", "text": "Натисни кнопку разом з мамою. Ж-ж-ж!", "mom": true, "a": "q7_s4", "need": null, "tap": 0}, {"img": "step7_5", "text": "Налий у склянку, візьми трубочку — пий!", "mom": false, "a": "q7_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q7"}, {"title": "Зелений тост", "sub": "Авокадо, яке треба розім'яти", "time": "10 хв", "color": "#c5e1a5", "soft": "#f1f8e9", "img": "dish8", "ingr": [{"img": "ic_bread", "n": 1, "label": "скибка хліба", "a": "q8_i0", "al": ["gluten"], "opt": false}, {"img": "ic_avocado", "n": 1, "label": "авокадо", "a": "q8_i1", "al": [], "opt": false}, {"img": "ic_tomato", "n": 0, "label": "помідорки черрі", "a": "q8_i2", "al": [], "opt": true}], "steps": [{"img": "step8_0", "text": "Мама розрізає авокадо і виймає кісточку", "mom": true, "a": "q8_s0", "need": null, "tap": 0}, {"img": "step8_1", "text": "Вибери м'якуш ложкою в миску", "mom": false, "a": "q8_s1", "need": null, "tap": 0}, {"img": "step8_2", "text": "Розімни виделкою. Тисни <b>10</b> разів!", "mom": false, "a": "q8_s2", "need": null, "tap": 10}, {"img": "step8_3", "text": "Намаж зелену пасту на хліб", "mom": false, "a": "q8_s3", "need": null, "tap": 0}, {"img": "step8_4", "text": "Прикрась помідорками, які розрізала мама", "mom": false, "a": "q8_s4", "need": 2, "tap": 0}, {"img": "step8_5", "text": "Хрум! Смачного!", "mom": false, "a": "q8_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q8"}, {"title": "Яблучні пончики", "sub": "Пончик, який росте на дереві", "time": "10 хв", "color": "#ef9a9a", "soft": "#ffebee", "img": "dish9", "ingr": [{"img": "ic_apple", "n": 1, "label": "яблуко", "a": "q9_i0", "al": [], "opt": false}, {"img": "ic_peanut_butter", "n": 0, "label": "арахісова паста", "a": "q9_i1", "al": ["peanut"], "opt": false}, {"img": "ic_oats", "n": 0, "label": "пластівці", "a": "q9_i2", "al": ["gluten"], "opt": true}, {"img": "ic_raisins", "n": 0, "label": "родзинки", "a": "q9_i3", "al": [], "opt": true}], "steps": [{"img": "step9_0", "text": "Мама виймає серединку і ріже яблуко на колечка", "mom": true, "a": "q9_s0", "need": null, "tap": 0}, {"img": "step9_1", "text": "Намаж колечко тоненько пастою", "mom": false, "a": "q9_s1", "need": null, "tap": 0}, {"img": "step9_2", "text": "Посип пластівцями", "mom": false, "a": "q9_s2", "need": 2, "tap": 0}, {"img": "step9_3", "text": "Прикрась родзинками", "mom": false, "a": "q9_s3", "need": 3, "tap": 0}, {"img": "step9_4", "text": "Виклади пончики на тарілку", "mom": false, "a": "q9_s4", "need": null, "tap": 0}, {"img": "step9_5", "text": "Кусь! Смачного!", "mom": false, "a": "q9_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q9"}, {"title": "Салат-веселка", "sub": "Фрукти всіх кольорів у мисці", "time": "10 хв", "color": "#ffcc80", "soft": "#fff3e0", "img": "dish10", "ingr": [{"img": "ic_banana", "n": 1, "label": "банан", "a": "q10_i0", "al": [], "opt": false}, {"img": "ic_apple", "n": 1, "label": "яблуко", "a": "q10_i1", "al": [], "opt": true}, {"img": "ic_grapes", "n": 0, "label": "виноград", "a": "q10_i2", "al": [], "opt": true}, {"img": "ic_orange", "n": 1, "label": "мандаринка", "a": "q10_i3", "al": ["citrus"], "opt": true}, {"img": "ic_yogurt", "n": 0, "label": "йогурт", "a": "q10_i4", "al": ["milk"], "opt": true}], "steps": [{"img": "step10_0", "text": "Мама ріже яблуко, а виноград — на половинки", "mom": true, "a": "q10_s0", "need": null, "tap": 0}, {"img": "step10_1", "text": "Почисти банан і поріж пластиковим ножиком", "mom": false, "a": "q10_s1", "need": null, "tap": 0}, {"img": "step10_2", "text": "Почисти мандаринку і розбери на часточки", "mom": false, "a": "q10_s2", "need": 3, "tap": 0}, {"img": "step10_3", "text": "Склади все в миску", "mom": false, "a": "q10_s3", "need": null, "tap": 0}, {"img": "step10_4", "text": "Полий йогуртом", "mom": false, "a": "q10_s4", "need": 4, "tap": 0}, {"img": "step10_5", "text": "Обережно перемішай — і смакуй!", "mom": false, "a": "q10_s5", "need": null, "tap": 5}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q10"}, {"title": "Олівці з хумусом", "sub": "Хрусткі овочеві палички", "time": "10 хв", "color": "#ffe082", "soft": "#fffde7", "img": "dish11", "ingr": [{"img": "ic_carrot", "n": 1, "label": "морквина", "a": "q11_i0", "al": [], "opt": true}, {"img": "ic_cucumber", "n": 1, "label": "огірок", "a": "q11_i1", "al": [], "opt": true}, {"img": "ic_pepper", "n": 1, "label": "солодкий перець", "a": "q11_i2", "al": [], "opt": true}, {"img": "ic_hummus", "n": 0, "label": "хумус", "a": "q11_i3", "al": ["sesame"], "opt": false}], "steps": [{"img": "step11_0", "text": "Помий овочі під водою", "mom": false, "a": "q11_s0", "need": null, "tap": 0}, {"img": "step11_1", "text": "Мама ріже овочі на палички", "mom": true, "a": "q11_s1", "need": null, "tap": 0}, {"img": "step11_2", "text": "Постав палички в склянку, як олівці", "mom": false, "a": "q11_s2", "need": null, "tap": 0}, {"img": "step11_3", "text": "Поклади хумус у мисочку", "mom": false, "a": "q11_s3", "need": null, "tap": 0}, {"img": "step11_4", "text": "Макай паличку і хрумкай! Хрум-хрум!", "mom": false, "a": "q11_s4", "need": null, "tap": 5}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q11"}, {"title": "Равлики з лаваша", "sub": "Скрути рулет — вийдуть равлики", "time": "10 хв", "color": "#b39ddb", "soft": "#ede7f6", "img": "dish12", "ingr": [{"img": "ic_lavash", "n": 1, "label": "лаваш", "a": "q12_i0", "al": ["gluten"], "opt": false}, {"img": "ic_cream_cheese", "n": 0, "label": "вершковий сир", "a": "q12_i1", "al": ["milk"], "opt": false}, {"img": "ic_ham", "n": 0, "label": "шинка", "a": "q12_i2", "al": [], "opt": true}, {"img": "ic_cucumber", "n": 0, "label": "огірок", "a": "q12_i3", "al": [], "opt": true}], "steps": [{"img": "step12_0", "text": "Розстели лаваш на дошці", "mom": false, "a": "q12_s0", "need": null, "tap": 0}, {"img": "step12_1", "text": "Намаж сир по всьому лавашу", "mom": false, "a": "q12_s1", "need": null, "tap": 0}, {"img": "step12_2", "text": "Поклади шинку", "mom": false, "a": "q12_s2", "need": 2, "tap": 0}, {"img": "step12_3", "text": "Поклади смужки огірка, які нарізала мама", "mom": false, "a": "q12_s3", "need": 3, "tap": 0}, {"img": "step12_4", "text": "Скрути щільно-щільно в рулет", "mom": false, "a": "q12_s4", "need": null, "tap": 0}, {"img": "step12_5", "text": "Мама ріже рулет на равликів", "mom": true, "a": "q12_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q12"}, {"title": "Яйце-мишка", "sub": "Мишка, яку можна з'їсти", "time": "15 хв", "color": "#fff59d", "soft": "#fffde7", "img": "dish13", "ingr": [{"img": "ic_egg", "n": 1, "label": "яйце", "a": "q13_i0", "al": ["egg"], "opt": false}, {"img": "ic_cheese", "n": 0, "label": "скибочка сиру", "a": "q13_i1", "al": ["milk"], "opt": true}, {"img": "ic_raisins", "n": 0, "label": "родзинки", "a": "q13_i2", "al": [], "opt": true}], "steps": [{"img": "step13_0", "text": "Мама варить яйце <b>10 хв</b> і остуджує у воді", "mom": true, "a": "q13_s0", "need": null, "tap": 0}, {"img": "step13_1", "text": "Покатай яйце по столу — хрусь! Почисти шкаралупу", "mom": false, "a": "q13_s1", "need": null, "tap": 5}, {"img": "step13_2", "text": "Мама розрізає яйце навпіл", "mom": true, "a": "q13_s2", "need": null, "tap": 0}, {"img": "step13_3", "text": "Поклади половинки жовтком донизу", "mom": false, "a": "q13_s3", "need": null, "tap": 0}, {"img": "step13_4", "text": "Встав вушка з сиру", "mom": false, "a": "q13_s4", "need": 1, "tap": 0}, {"img": "step13_5", "text": "Зроби оченята з родзинок", "mom": false, "a": "q13_s5", "need": 2, "tap": 0}], "clean": [{"img": "ic_shell", "text": "Викинь шкаралупу в смітник", "a": "c_shell"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q13"}, {"title": "Фруктовий лід", "sub": "Морозиво, яке ти зробив сам", "time": "10 хв + ніч", "color": "#80deea", "soft": "#e0f7fa", "img": "dish14", "ingr": [{"img": "ic_yogurt", "n": 0, "label": "йогурт", "a": "q14_i0", "al": ["milk"], "opt": true}, {"img": "ic_banana", "n": 1, "label": "банан", "a": "q14_i1", "al": [], "opt": false}, {"img": "ic_strawberry", "n": 0, "label": "ягідки", "a": "q14_i2", "al": ["berries"], "opt": true}, {"img": "ic_honey", "n": 0, "label": "трошки меду", "a": "q14_i3", "al": ["honey"], "opt": true}, {"img": "ic_mold", "n": 1, "label": "формочки", "a": "q14_i4", "al": [], "opt": false}], "steps": [{"img": "step14_0", "text": "Розімни банан у мисці", "mom": false, "a": "q14_s0", "need": null, "tap": 10}, {"img": "step14_1", "text": "Додай йогурт і перемішай", "mom": false, "a": "q14_s1", "need": 0, "tap": 0}, {"img": "step14_2", "text": "Кинь ягідки", "mom": false, "a": "q14_s2", "need": 2, "tap": 0}, {"img": "step14_3", "text": "Мама додає трошки меду", "mom": true, "a": "q14_s3", "need": 3, "tap": 0}, {"img": "step14_4", "text": "Розклади ложкою у формочки", "mom": false, "a": "q14_s4", "need": null, "tap": 0}, {"img": "step14_5", "text": "Постав у морозилку на ніч. Вранці — морозиво!", "mom": false, "a": "q14_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q14"}, {"title": "Сирні кульки", "sub": "Скачай кульки долоньками", "time": "15 хв", "color": "#fff176", "soft": "#fffde7", "img": "dish15", "ingr": [{"img": "ic_cottage", "n": 0, "label": "кисломолочний сир", "a": "q15_i0", "al": ["milk"], "opt": false}, {"img": "ic_banana", "n": 1, "label": "банан", "a": "q15_i1", "al": [], "opt": false}, {"img": "ic_coconut", "n": 0, "label": "кокосова стружка", "a": "q15_i2", "al": ["nuts"], "opt": true}], "steps": [{"img": "step15_0", "text": "Поклади сир у миску", "mom": false, "a": "q15_s0", "need": null, "tap": 0}, {"img": "step15_1", "text": "Додай банан і розімни виделкою", "mom": false, "a": "q15_s1", "need": null, "tap": 0}, {"img": "step15_2", "text": "Помий руки і скачай кульки долоньками", "mom": false, "a": "q15_s2", "need": null, "tap": 5}, {"img": "step15_3", "text": "Обваляй кульки в кокосовій стружці", "mom": false, "a": "q15_s3", "need": 2, "tap": 0}, {"img": "step15_4", "text": "Виклади кульки на тарілку", "mom": false, "a": "q15_s4", "need": null, "tap": 0}, {"img": "step15_5", "text": "Мама ставить їх у холодильник на <b>20 хв</b>. Смачного!", "mom": true, "a": "q15_s5", "need": null, "tap": 0}], "clean": [{"img": "ic_peel", "text": "Викинь шкірку в смітник", "a": "c_peel"}, {"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}], "a": "q15"}];
+BUILT.forEach((q, i) => { q.k = i; q.no = '№' + (i + 1); });
 const AL = [{"id": "milk", "name": "Молоко", "note": "молоко, сир, вершковий і кисломолочний сир, йогурт"}, {"id": "egg", "name": "Яйця", "note": "яйця в будь-якому вигляді"}, {"id": "gluten", "name": "Глютен", "note": "хліб, лаваш, вівсяні пластівці (якщо не позначені «без глютену»)"}, {"id": "peanut", "name": "Арахіс", "note": "арахісова паста"}, {"id": "nuts", "name": "Горіхи й кокос", "note": "кокосова стружка, гранола з горіхами"}, {"id": "sesame", "name": "Кунжут", "note": "хумус (у ньому кунжутна паста тахіні)"}, {"id": "berries", "name": "Полуниця й ягоди", "note": "полуниця, малина, інші ягоди"}, {"id": "citrus", "name": "Цитрусові", "note": "мандарин, апельсин, лимон"}, {"id": "honey", "name": "Мед", "note": "мед (також не давайте дітям до 1 року)"}];
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
@@ -299,6 +348,11 @@ const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : l
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
 let S = load('kq-stars', {}), name = load('kq-name', ''), voiceOn = load('kq-voice', true), sfxOn = load('kq-sfx', true);
 let FAV = load('kq-fav', []), EX = load('kq-allergy', []);
+let CUSTOM = load('kq-custom', []), Q = [];
+function rebuild() { Q = BUILT.concat(CUSTOM.map((c, j) => Object.assign(c, {no: 'Мій №' + (j + 1), custom: true}))); }
+rebuild();
+const K = i => Q[i].k;
+const pic = q => q.photo || im(q.img);
 let P = Object.assign({xp: 0, runs: {}, clean: 0, yum: 0, seen: []}, load('kq-prog', {}));
 let qi = 0, si = 0, cur = null, tab = 'all', awarded = false, cleaned = false, taps = 0;
 const save = () => store('kq-stars', S), saveP = () => store('kq-prog', P);
@@ -309,7 +363,7 @@ const lvOf = xp => { let i = 0; LV.forEach((l, k) => { if (xp >= l[0]) i = k; })
 const lvPct = xp => { const i = lvOf(xp); if (i === LV.length - 1) return 100; return Math.round((xp - LV[i][0]) / (LV[i + 1][0] - LV[i][0]) * 100); };
 const runsTotal = () => Object.values(P.runs).reduce((a, b) => a + b, 0);
 const distinct = () => Object.keys(P.runs).length;
-const did = i => (P.runs[i] || 0) > 0;
+const did = i => (P.runs[K(i)] || 0) > 0;
 const some = (ids, n) => ids.filter(did).length >= n;
 const BADGES = [
   ['first', 'ic_chef_hat', 'Перший квест', () => runsTotal() >= 1],
@@ -359,6 +413,7 @@ const plain = h => h.replace(/<[^>]+>/g, '');
 function say(id, fallback) {
   if (!voiceOn) return;
   try { speechSynthesis.cancel(); } catch (e) {}
+  if (!id) { player.pause(); sys(fallback); return; }
   player.pause(); player.src = `audio/${id}.mp3`; player.currentTime = 0;
   player.play().catch(() => sys(fallback));
 }
@@ -381,42 +436,47 @@ function lvHtml() {
 
 function home() {
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  const ok = avail(), list = tab === 'fav' ? ok.filter(i => FAV.includes(i)) : ok;
+  const ok = avail(), list = tab === 'fav' ? ok.filter(i => FAV.includes(K(i))) : ok;
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $('#grid').innerHTML = list.map(i => { const q = Q[i]; return `<button class="q" data-q="${i}" style="--c:${q.color};--soft:${q.soft}">
-    <span class="n">№${i + 1}</span>${FAV.includes(i) ? `<span class="fav"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12.5 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 4-3 7.5-10 12.5z" fill="currentColor"/></svg></span>` : ''}<div class="d"><img src="${im(q.img)}" alt="" loading="lazy"></div><b>${q.title}</b><div class="st">${starRow((S[i] || {}).s || 0)}</div></button>`; }).join('')
+    <span class="n">${q.no}</span>${FAV.includes(q.k) ? `<span class="fav"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12.5 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 4-3 7.5-10 12.5z" fill="currentColor"/></svg></span>` : ''}<div class="d${q.custom && !q.photo ? ' nopic' : ''}"><img src="${pic(q)}" alt="" loading="lazy"></div><b>${esc(q.title)}</b><div class="st">${starRow((S[q.k] || {}).s || 0)}</div></button>`; }).join('')
+    + (tab === 'all' ? `<button class="q addq" data-add="1"><span class="plus">+</span><b>Додати свій рецепт</b><span class="sub" style="margin:0;font-size:13px">Вставте будь-який рецепт — розкладу на кроки</span></button>` : '')
     || `<p class="hidnote" style="grid-column:1/-1">${tab === 'fav' ? 'Тут будуть збережені рецепти. Натисни сердечко на рецепті, щоб зберегти його.' : 'Немає рецептів без вибраних алергенів.'}</p>`;
   const hid = Q.length - ok.length;
   $('#hidnote').textContent = hid ? `Сховано через алергени: ${hid}. Налаштування — у розділі «Для дорослих».` : '';
-  $('#total').textContent = Object.entries(S).filter(([i]) => ok.includes(+i)).reduce((a, [, x]) => a + (x.s || 0), 0);
+  $('#total').textContent = ok.reduce((a, i) => a + ((S[K(i)] || {}).s || 0), 0);
   $('#lvBtn').innerHTML = lvHtml();
   setName(); show('home');
 }
 function ingHtml(g) {
   const n = g.n, many = n >= 2 && n <= 3;
-  const pics = many ? Array(n).fill(`<img src="${im(g.img)}" alt="">`).join('') : `<img src="${im(g.img)}" alt="">` + (n > 3 ? `<span class="times">×${n}</span>` : '');
-  return `<button class="ing" data-a="${g.a}"><span class="pics${many ? ' many' : ''}">${pics}</span><span class="l">${n ? `<b>${n}</b> ` : ''}${g.label}</span></button>`;
+  const one = g.img ? `<img src="${im(g.img)}" alt="">` : `<span class="letter">${esc((g.label.replace(/^[\d\s.,/½¼-]+/, '')[0] || '?').toUpperCase())}</span>`;
+  const pics = many && g.img ? Array(n).fill(one).join('') : one + (n > 3 ? `<span class="times">×${n}</span>` : '');
+  return `<button class="ing" data-a="${g.a || ''}"><span class="pics${many ? ' many' : ''}">${pics}</span><span class="l">${n ? `<b>${n}</b> ` : ''}${esc(g.label)}</span></button>`;
 }
 function quest(i) {
   const e = eff(i); if (!e) return home();
   qi = i; cur = e; awarded = false; cleaned = false;
   const q = cur, v = $('#v-quest'); v.style.setProperty('--c', q.color); v.style.setProperty('--soft', q.soft);
-  $('#qn').textContent = 'Квест №' + (i + 1);
-  $('#qdish').innerHTML = `<img src="${im(q.img)}" alt=""><div class="timer"><img src="${im('ic_clock')}" alt="">${q.time}</div>`;
+  $('#qn').textContent = q.custom ? q.no : 'Квест №' + (i + 1);
+  $('#qdish').classList.toggle('nopic', !!(q.custom && !q.photo));
+  $('#qdish').innerHTML = `<img src="${pic(q)}" alt="">` + (q.time ? `<div class="timer"><img src="${im('ic_clock')}" alt="">${esc(q.time)}</div>` : '');
+  $('#qadmin').hidden = !q.custom;
   $('#qtitle').textContent = q.title; $('#qsub').textContent = q.sub;
   $('#qnote').hidden = !q.without.length; $('#qnote').textContent = q.without.length ? 'Без алергенів: прибрано ' + q.without.join(', ') + '.' : '';
   $('#qings').innerHTML = q.ingr.map(ingHtml).join('');
   $('#start').classList.remove('pulse');
-  $('#fav').classList.toggle('on', FAV.includes(i)); $('#fav').setAttribute('aria-pressed', FAV.includes(i));
+  $('#fav').classList.toggle('on', FAV.includes(q.k)); $('#fav').setAttribute('aria-pressed', FAV.includes(q.k));
   show('quest'); say(q.a, q.title + '. ' + q.sub);
-  q.steps.forEach(s => { const p = new Image(); p.src = im(s.img); });
+  q.steps.forEach(s => { if (s.img) { const p = new Image(); p.src = im(s.img); } });
 }
 function step(k) {
   si = k; const q = cur, s = q.steps[k];
   $('#v-step').style.setProperty('--c', q.color);
   $('#dots').innerHTML = q.steps.map((_, j) => `<i class="${j <= k ? 'on' : ''} ${j === k ? 'cur' : ''}"></i>`).join('');
   $('#card').classList.toggle('mom', s.mom);
-  $('#snum').textContent = k + 1; $('#sart').innerHTML = `<img src="${im(s.img)}" alt="">`; $('#stx').innerHTML = s.text;
+  $('#snum').textContent = k + 1; $('#sart').innerHTML = s.img ? `<img src="${im(s.img)}" alt="">` : `<div class="icons">${(s.icons && s.icons.length ? s.icons : [s.mom ? 'ic_mom' : 'ic_kid']).map(x => `<img src="${im(x)}" alt="">`).join('')}</div>`;
+  $('#stx').innerHTML = q.custom ? esc(s.text) : s.text;
   taps = 0; const t = $('#tapper'); t.hidden = !s.tap; t.classList.remove('full'); if (s.tap) t.innerHTML = `0<small>з ${s.tap}</small>`;
   $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
   $('#next').innerHTML = s.mom ? 'Мама зробила!' : `<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Зробив!`;
@@ -431,13 +491,13 @@ function award() {
   awarded = true;
   const before = lvOf(P.xp), first = !did(qi);
   let gain = 10 + (first ? 5 : 0) + (cleaned ? 5 : 0);
-  P.xp += gain; P.runs[qi] = (P.runs[qi] || 0) + 1; if (cleaned) P.clean++;
+  P.xp += gain; P.runs[K(qi)] = (P.runs[K(qi)] || 0) + 1; if (cleaned) P.clean++;
   saveP();
   return { gain, up: lvOf(P.xp) > before, first, fresh: earned().filter(b => !P.seen.includes(b)) };
 }
 function done() {
-  const r = award(), q = cur; $('#dart').innerHTML = `<img src="${im(q.img)}" alt="">`;
-  const st = S[qi] || {};
+  const r = award(), q = cur; $('#dart').innerHTML = `<img src="${pic(q)}" alt="">`;
+  const st = S[K(qi)] || {};
   $('#dstars').innerHTML = [1, 2, 3].map(k => `<button data-s="${k}" class="${k <= (st.s || 0) ? 'on' : ''}" aria-label="Зірочка ${k}"><img src="${im(k <= (st.s || 0) ? 'ic_star' : 'ic_star_empty')}" alt=""></button>`).join('');
   $$('#faces button').forEach(b => b.classList.toggle('on', +b.dataset.f === st.f));
   $('#xp').hidden = !r.gain; $('#xp').textContent = `+${r.gain} досвіду` + (r.first ? ' · нова страва!' : '') + (cleaned ? ' · чистюля!' : '');
@@ -464,8 +524,8 @@ function awards() {
   show('awards');
 }
 function dipl() {
-  const ok = avail(), n = ok.filter(i => (S[i] || {}).s).length;
-  $('#dgrid').innerHTML = ok.map(i => `<div><img src="${im((S[i] || {}).s ? 'ic_star' : 'ic_star_empty')}" alt=""><span>${i + 1}</span></div>`).join('');
+  const ok = avail(), n = ok.filter(i => (S[K(i)] || {}).s).length;
+  $('#dgrid').innerHTML = ok.map(i => `<div><img src="${im((S[K(i)] || {}).s ? 'ic_star' : 'ic_star_empty')}" alt=""><span>${Q[i].custom ? '✎' : i + 1}</span></div>`).join('');
   $('#dlvl').textContent = LV[lvOf(P.xp)][1];
   $('#dnote').textContent = n === ok.length ? 'Усі квести виконано! Ти справжній кухар!' : `Виконано ${n} з ${ok.length} квестів. Зірочка зафарбується після кожного.`;
   show('dipl'); if (n === ok.length) { confetti(); say('dipl', 'Ти справжній кухар!'); }
@@ -474,7 +534,7 @@ function allergy() {
   $('#alist').innerHTML = AL.map(a => {
     const req = [], opt = [];
     Q.forEach((q, i) => { const g = q.ingr.filter(x => x.al.includes(a.id)); if (!g.length) return;
-      (g.some(x => !x.opt) ? req : opt).push(q.title); });
+      (g.some(x => !x.opt) ? req : opt).push(esc(q.title)); });
     const on = EX.includes(a.id);
     return `<label class="al${on ? ' on' : ''}"><input type="checkbox" data-al="${a.id}"${on ? ' checked' : ''}><span><b>${a.name}</b><p>${a.note}</p>
       ${req.length ? `<p>Сховаємо: ${req.join(', ')}</p>` : ''}${opt.length ? `<p>Приберемо продукт: ${opt.join(', ')}</p>` : ''}</span></label>`; }).join('');
@@ -497,6 +557,7 @@ document.addEventListener('click', e => {
   if (t.dataset.go === 'parents') return show('parents');
   if (t.dataset.tab) { tab = t.dataset.tab; return home(); }
   if (t.dataset.q) return quest(+t.dataset.q);
+  if (t.dataset.add) return addView();
   if (t.classList.contains('ing')) { t.classList.toggle('ok'); popEl(t);
     if (t.classList.contains('ok')) { ding();
       if ([...$$('#qings .ing')].every(x => x.classList.contains('ok'))) { $('#start').classList.add('pulse'); confetti(); say('found', 'Усе знайдено! Можна починати!'); }
@@ -508,9 +569,9 @@ document.addEventListener('click', e => {
       if ([...$$('#ctasks .task')].every(x => x.classList.contains('ok'))) { cleaned = true; confetti(); fanfare(); say('clean_ok', 'Чистюля! Кухня аж блищить!'); $('#cdone').classList.add('pulse'); }
       else say(t.dataset.c, t.textContent.trim()); }
     return; }
-  if (t.dataset.s) { const v = +t.dataset.s; S[qi] = Object.assign(S[qi] || {}, {s: v}); save(); tone(600 + v * 200, .15, 'triangle');
+  if (t.dataset.s) { const v = +t.dataset.s; S[K(qi)] = Object.assign(S[K(qi)] || {}, {s: v}); save(); tone(600 + v * 200, .15, 'triangle');
     $$('#dstars button').forEach(b => { const k = +b.dataset.s; b.querySelector('img').src = im(k <= v ? 'ic_star' : 'ic_star_empty'); b.classList.toggle('on', k <= v); }); return; }
-  if (t.dataset.f) { const was = (S[qi] || {}).f; S[qi] = Object.assign(S[qi] || {}, {f: +t.dataset.f}); if (!S[qi].s) S[qi].s = 1; save();
+  if (t.dataset.f) { const kk = K(qi), was = (S[kk] || {}).f; S[kk] = Object.assign(S[kk] || {}, {f: +t.dataset.f}); if (!S[kk].s) S[kk].s = 1; save();
     if (+t.dataset.f === 3 && was !== 3) { P.yum++; saveP(); }
     $$('#faces button').forEach(b => b.classList.toggle('on', b === t)); if (+t.dataset.f === 3) say('yum', 'Смачного!'); return; }
 });
@@ -528,16 +589,204 @@ $('#tapper').onclick = () => { const s = cur.steps[si]; if (taps >= s.tap) retur
   const t = $('#tapper'); t.innerHTML = `${taps}<small>з ${s.tap}</small>`; popEl(t);
   if (taps === s.tap) { t.classList.add('full'); confetti(); say('tap_ok', 'Молодець! Готово!'); } };
 $('#speak').onclick = () => { const s = cur.steps[si]; const was = voiceOn; voiceOn = true; say(s.a, (s.mom ? 'Клич маму! ' : '') + plain(s.text)); voiceOn = was; };
-$('#fav').onclick = () => { FAV = FAV.includes(qi) ? FAV.filter(x => x !== qi) : [...FAV, qi]; store('kq-fav', FAV);
-  const on = FAV.includes(qi); $('#fav').classList.toggle('on', on); $('#fav').setAttribute('aria-pressed', on); popEl($('#fav')); if (on) ding();
-  $('#qmsg').textContent = on ? 'Збережено в «Мої рецепти»' : 'Прибрано з «Моїх рецептів»'; setTimeout(() => $('#qmsg').textContent = '', 2500); };
+$('#fav').onclick = () => { const kk = K(qi); FAV = FAV.includes(kk) ? FAV.filter(x => x !== kk) : [...FAV, kk]; store('kq-fav', FAV);
+  const on = FAV.includes(kk); $('#fav').classList.toggle('on', on); $('#fav').setAttribute('aria-pressed', on); popEl($('#fav')); if (on) ding();
+  $('#qmsg').textContent = on ? 'Збережено в «Збережені»' : 'Прибрано зі збережених'; setTimeout(() => $('#qmsg').textContent = '', 2500); };
 $('#share').onclick = async () => {
-  const url = location.href.split('#')[0] + '#q' + (qi + 1), q = Q[qi];
+  const q = Q[qi], url = q.custom ? '' : location.href.split('#')[0] + '#q' + (qi + 1);
+  if (q.custom) { const txt = q.title + '\n\nПотрібно:\n' + q.ingr.map(g => '• ' + g.label).join('\n') + '\n\nКроки:\n' + q.steps.map((s, k) => `${k + 1}. ${s.mom ? '[мама] ' : ''}${s.text}`).join('\n');
+    try { if (navigator.share) { await navigator.share({title: q.title, text: txt}); return; } await navigator.clipboard.writeText(txt); $('#qmsg').textContent = 'Рецепт скопійовано'; } catch (e) {}
+    setTimeout(() => $('#qmsg').textContent = '', 4000); return; }
   try { if (navigator.share) { await navigator.share({title: q.title, text: 'Кулінарний квест: ' + q.title, url}); return; }
     await navigator.clipboard.writeText(url); $('#qmsg').textContent = 'Посилання скопійовано'; }
   catch (e) { if (e && e.name !== 'AbortError') $('#qmsg').textContent = url; }
   setTimeout(() => $('#qmsg').textContent = '', 4000);
 };
+
+// ================= свій рецепт: розбір будь-якого тексту на кроки для мами й дитини =================
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+// [ключові слова, малюнок, алергени]
+const KW = [
+  [/яй?ц|яєч/, 'ic_egg', ['egg']],
+  [/вершков\S* сир|крем-сир|сир крем|маскарпоне|філадельф/, 'ic_cream_cheese', ['milk']],
+  [/кисломолоч|творог|рікот|сирк/, 'ic_cottage', ['milk']],
+  [/тертий сир|сир тверд|моцарел|пармез|чедер|голланд/, 'ic_grated', ['milk']],
+  [/молок/, 'ic_milk', ['milk']],
+  [/йогурт|кефір|сметан|вершк|ряжан/, 'ic_yogurt', ['milk']],
+  [/масл\S* вершк|вершков\S* масл|масло\b/, null, ['milk']],
+  [/банан/, 'ic_banana', []],
+  [/лаваш|тортиль|піта/, 'ic_lavash', ['gluten']],
+  [/хліб|тост|батон|булк|багет/, 'ic_bread', ['gluten']],
+  [/вівсян|пластівц|гранол|мюслі/, 'ic_oats', ['gluten']],
+  [/борошн|мук[аиуі]|макарон|спагет|печив|манк|тіст|сухар|панірув|крекер|лапш/, null, ['gluten']],
+  [/огір/, 'ic_cucumber', []],
+  [/кетчуп|томатн\S* (соус|паст)/, 'ic_ketchup', []],
+  [/помідор|томат|черрі/, 'ic_tomato', []],
+  [/солодк\S* перц|перець солодк|болгарськ|паприк/, 'ic_pepper', []],
+  [/полуниц|суниц/, 'ic_strawberry', ['berries']],
+  [/малин|чорниц|ягід|ягод|смородин|лохин|ожин|вишн/, 'ic_strawberry', ['berries']],
+  [/виноград/, 'ic_grapes', []],
+  [/(^|[^\p{L}])мед(у|ом)?([^\p{L}]|$)/u, 'ic_honey', ['honey']],
+  [/шинк|ковбас|сосиск|бекон/, 'ic_ham', []],
+  [/кукурудз/, 'ic_corn', []],
+  [/(^|[^\p{L}])(сіль|солі)/u, 'ic_salt', []],
+  [/авокадо/, 'ic_avocado', []],
+  [/яблу/, 'ic_apple', []],
+  [/мандарин|апельсин|лимон|лайм|грейпфрут/, 'ic_orange', ['citrus']],
+  [/морк/, 'ic_carrot', []],
+  [/хумус/, 'ic_hummus', ['sesame']],
+  [/кунжут|тахін/, null, ['sesame']],
+  [/арахіс/, 'ic_peanut_butter', ['peanut']],
+  [/горіх|мигдал|фундук|кеш.?ю|пекан|фісташ/, null, ['nuts']],
+  [/кокос/, 'ic_coconut', ['nuts']],
+  [/родзин|ізюм/, 'ic_raisins', []],
+  [/(^|[^\p{L}])сир/u, 'ic_cheese', ['milk']],
+];
+// що робить дорослий: ніж, гаряче, техніка, сіль/мед
+const MOM = /(^|[^\p{L}])(на|по|роз|від|об)?ріж|нарізан|ножем|ніж(?!н)|натр|терк|духовк|запік|запеч|випік|смаж|сковор|пательн|(^|[^\p{L}])вар|кип|окроп|гаряч|плит|розігр|нагр|мікрохвил|блендер|міксер|гриль|тостер|температур|°|градус|друшляк|відцід|розпуст|(^|[^\p{L}])(сіль|солі|посол)|перц(ем|ю)? (чорн|мелен)|(^|[^\p{L}])мед/u;
+const TAP = /перемішай|розімни|розміша|збий|струси|потруси|вимісь|розтовчи/;
+const UNIT = /\d|(^|[^\p{L}])(г|гр|кг|мл|л|ст|ч|ложк\S*|склян\S*|шт|щіпк\S*|зубч\S*|пучок|жмен\S*|упаков\S*|скибк\S*|банк\S*|пачк\S*)([^\p{L}]|$)|за смаком|за бажанням/u;
+const OPT = /за бажанням|опціональн|не обов|необов|для подачі|для прикрас|можна без|\(?опц/;
+const COLORS = [['#ffcc80', '#fff3e0'], ['#a5d6a7', '#f1f8e9'], ['#90caf9', '#e3f2fd'], ['#ce93d8', '#f3e5f5'], ['#f48fb1', '#fce4ec'], ['#fff59d', '#fffde7']];
+const CLEANB = [{"img": "ic_sink", "text": "Віднеси посуд у мийку", "a": "c_sink"}, {"img": "ic_sponge", "text": "Витри стіл губкою", "a": "c_sponge"}, {"img": "ic_wash", "text": "Помий руки з милом", "a": "c_wash"}];
+
+function kidify(s) {   // «Додайте» -> «Додай», «Покладіть» -> «Поклади», «Наріжте» -> «Наріж»
+  return s.replace(/(\p{L}{2,})йте(?!\p{L})/gu, '$1й').replace(/(\p{L}{2,})іть(?!\p{L})/gu, '$1и')
+    .replace(/(\p{L}{2,}[бвгґджзклмнпрстфхцчшщь])те(?!\p{L})/gu, '$1');
+}
+function ingInfo(text) {
+  const t = text.toLowerCase(); let img = null; const al = new Set();
+  KW.forEach(([re, ic, a]) => { if (re.test(t)) { if (!img && ic) img = ic; a.forEach(x => al.add(x)); } });
+  return {img, al: [...al]};
+}
+const stem = label => { const w = label.toLowerCase().replace(/^[\d\s.,/½¼-]+/, '').match(/\p{L}{3,}/u); return w ? w[0].slice(0, Math.max(4, w[0].length - 2)) : ''; };
+
+function parseRecipe(raw) {
+  const lines = raw.replace(/\r/g, '').split('\n').map(s => s.trim()).filter(Boolean);
+  const ING_H = /^(інгредієнти|склад|продукти|що потрібно|вам знадобиться|знадобиться|нам знадобиться|для тіста|для начинки|для крему)\s*:?\s*$/i;
+  const STEP_H = /^(приготування|спосіб приготування|як готувати|кроки|інструкція|процес|рецепт приготування)\s*:?\s*$/i;
+  const hasHeads = lines.some(l => ING_H.test(l)) || lines.some(l => STEP_H.test(l));
+  let title = '', mode = null; const ingL = [], stepL = [];
+  lines.forEach((l, n) => {
+    if (ING_H.test(l)) { mode = 'i'; return; }
+    if (STEP_H.test(l)) { mode = 's'; return; }
+    const clean = l.replace(/^[-•*·–—]\s*/, '');
+    const numbered = /^(\d+[.)]|крок\s*\d+)/i.test(l);
+    const looksIng = !numbered && clean.length < 70 && (UNIT.test(clean.toLowerCase()) || /^[-•*·–]/.test(l)) && !/[.!?]$/.test(clean);
+    if (!title && n === 0 && !looksIng && !numbered && l.length < 70 && !/[.!]$/.test(l)) { title = l.replace(/[:]$/, ''); return; }
+    let m = mode;
+    if (!hasHeads) m = looksIng ? 'i' : 's';
+    else if (!m) m = looksIng ? 'i' : 's';
+    else if (m === 'i' && numbered && !looksIng) m = 's';
+    (m === 'i' ? ingL : stepL).push(clean);
+  });
+  const ingr = ingL.map(l => { const opt = OPT.test(l.toLowerCase()); const label = l.replace(/\(?\s*(за бажанням|опціонально|необов.язково|для подачі)\s*\)?/gi, '').replace(/\s{2,}/g, ' ').trim();
+    const inf = ingInfo(label); return {label, img: inf.img, al: inf.al, opt, n: 0, a: null}; });
+  const steps = [];
+  stepL.forEach(p => {
+    p = p.replace(/^(\d+[.)]\s*|крок\s*\d+\s*[:.)-]?\s*)/i, '');
+    p.split(/(?<=[.!?])\s+(?=[А-ЯІЇЄҐA-Z])/u).forEach(sen => {
+      sen = sen.trim(); if (sen.length < 3) return;
+      const low = sen.toLowerCase(), mom = MOM.test(low);
+      // алерген, згаданий лише в кроці («прикрасьте ягодами»), теж стає продуктом, щоб фільтр його бачив
+      KW.forEach(([re, ic, al]) => { if (!al.length) return; const m = low.match(re);
+        if (!m || ingr.some(g => re.test(g.label.toLowerCase()))) return;
+        const w = (low.slice(m.index).match(/\p{L}[\p{L}'’-]*/u) || [''])[0];
+        ingr.push({label: w, img: ic, al: [...al], opt: OPT.test(low), n: 0, a: null}); });
+      const used = ingr.map((g, j) => [g, j]).filter(([g]) => { const s = stem(g.label); return s && low.includes(s); });
+      const onlyOpt = used.length && used.every(([g]) => g.opt);
+      steps.push({text: mom ? sen : kidify(sen), mom, tap: !mom && TAP.test(kidify(low)) ? 10 : 0, need: onlyOpt ? used[0][1] : null, img: null,
+        icons: used.map(([g]) => g.img).filter(Boolean).slice(0, 3)});
+    });
+  });
+  return {title, ingr, steps};
+}
+function cleanFor(ingr) {
+  const t = ingr.map(g => g.label.toLowerCase()).join(' ');
+  const ex = /банан|мандарин|апельсин/.test(t) ? [{img: 'ic_peel', text: 'Викинь шкірку в смітник', a: 'c_peel'}]
+    : /яй?ц|яєч/.test(t) ? [{img: 'ic_shell', text: 'Викинь шкаралупу в смітник', a: 'c_shell'}] : [];
+  return ex.concat(CLEANB);
+}
+
+// --- редактор ---
+let draft = null, editKey = null;
+function addView(key) {
+  editKey = key || null; const q = key ? CUSTOM.find(c => c.k === key) : null;
+  draft = q ? JSON.parse(JSON.stringify(q)) : null;
+  $('#atitle').value = q ? q.title : ''; $('#araw').value = ''; $('#atime').value = q ? q.time : '';
+  $('#araw').closest('.box').hidden = !!q; $('#amsg').textContent = '';
+  $('#aphotoPrev').innerHTML = q && q.photo ? `<img src="${q.photo}" alt="">` : '';
+  $('#addH').textContent = q ? 'Змінити рецепт' : 'Свій рецепт';
+  drawDraft(); show('add');
+}
+function drawDraft() {
+  const box = $('#apreview'); box.hidden = !draft; if (!draft) return;
+  $('#aings').innerHTML = draft.ingr.map((g, j) => `<div class="arow">${g.img ? `<img src="${im(g.img)}" alt="">` : `<span class="letter">${esc(g.label.replace(/^[\d\s.,/-]+/, '')[0] || '?')}</span>`}
+    <input data-ai="${j}" value="${esc(g.label)}" aria-label="Продукт">
+    <button class="x" data-adel="i${j}" aria-label="Прибрати">✕</button>
+    <label class="opt"><input type="checkbox" data-aopt="${j}"${g.opt ? ' checked' : ''}> можна без</label>
+    ${g.al.length ? `<span class="tags">${g.al.map(a => (AL.find(x => x.id === a) || {}).name).join(', ')}</span>` : ''}</div>`).join('')
+    || '<p class="hidnote">Продуктів не знайдено — додайте їх рядками з кількістю, наприклад «2 яйця».</p>';
+  $('#asteps').innerHTML = draft.steps.map((s, k) => `<div class="arow step${s.mom ? ' mom' : ''}"><b class="num">${k + 1}</b>
+    <textarea data-as="${k}" rows="2" aria-label="Крок ${k + 1}">${esc(s.text)}</textarea>
+    <button class="x" data-adel="s${k}" aria-label="Видалити крок">✕</button>
+    <button class="who" data-awho="${k}">${s.mom ? '👩 Робить мама' : '🧒 Робить дитина'}</button></div>`).join('');
+  const kid = draft.steps.filter(s => !s.mom).length;
+  $('#asum2').textContent = `${draft.steps.length} кроків: дитина — ${kid}, мама — ${draft.steps.length - kid}. Натисніть «Мама/Дитина», щоб змінити, хто робить крок.`;
+}
+function readFile(f) { return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(''); fr.readAsText(f); }); }
+function shrink(f) { return new Promise(r => { const img = new Image(); img.onload = () => {
+  const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(img.src); r(c.toDataURL('image/jpeg', .8)); }; img.onerror = () => r(null); img.src = URL.createObjectURL(f); }); }
+function relink() {   // після правок: заново картинки, алергени й «потрібен продукт» для кроків
+  draft.ingr.forEach(g => { const inf = ingInfo(g.label); g.img = inf.img; g.al = inf.al; });
+  draft.steps.forEach(s => { const low = s.text.toLowerCase(); const used = draft.ingr.map((g, j) => [g, j]).filter(([g]) => { const st = stem(g.label); return st && low.includes(st); });
+    s.need = used.length && used.every(([g]) => g.opt) ? used[0][1] : null; s.icons = used.map(([g]) => g.img).filter(Boolean).slice(0, 3);
+    s.tap = !s.mom && TAP.test(low) ? 10 : 0; });
+}
+function saveDraft() {
+  const title = $('#atitle').value.trim() || draft.title || 'Мій рецепт';
+  if (!draft.steps.length) { $('#amsg').textContent = 'Немає жодного кроку — вставте текст приготування.'; return; }
+  relink();
+  const c = COLORS[CUSTOM.length % COLORS.length];
+  const q = Object.assign({k: editKey || 'c' + Date.now(), color: c[0], soft: c[1], sub: 'Мій рецепт'}, editKey ? CUSTOM.find(x => x.k === editKey) : {}, draft,
+    {title, time: $('#atime').value.trim() || (draft.time || '') , img: 'ic_chef_hat', clean: cleanFor(draft.ingr), a: null});
+  q.ingr.forEach(g => g.a = null); q.steps.forEach(s => s.a = null);
+  try {
+    CUSTOM = editKey ? CUSTOM.map(x => x.k === editKey ? q : x) : CUSTOM.concat([q]); store('kq-custom', CUSTOM);
+    if (!localStorage.getItem('kq-custom')) throw 0;
+  } catch (e) { $('#amsg').textContent = 'Не вдалося зберегти — можливо, завелике фото. Спробуйте без фото.'; return; }
+  rebuild(); ding(); quest(Q.findIndex(x => x.k === q.k));
+}
+$('#aparse').onclick = async () => {
+  let raw = $('#araw').value; const f = $('#afile').files[0];
+  if (!raw.trim() && f) raw = await readFile(f);
+  if (!raw.trim()) { $('#amsg').textContent = 'Вставте текст рецепта або виберіть файл .txt.'; return; }
+  const r = parseRecipe(raw); draft = Object.assign(draft || {}, r);
+  if (!$('#atitle').value.trim() && r.title) $('#atitle').value = r.title;
+  $('#amsg').textContent = r.steps.length ? '' : 'Не знайшла кроків приготування — перевірте текст.';
+  drawDraft(); $('#apreview').scrollIntoView({behavior: 'smooth'});
+};
+$('#afile').onchange = async e => { const f = e.target.files[0]; if (f) { $('#araw').value = await readFile(f); $('#afname').textContent = f.name; } };
+$('#aphoto').onchange = async e => { const f = e.target.files[0]; if (!f) return; const d = await shrink(f); if (!d) return;
+  draft = draft || {title: '', ingr: [], steps: []}; draft.photo = d; $('#aphotoPrev').innerHTML = `<img src="${d}" alt="">`; };
+$('#asave').onclick = saveDraft;
+$('#aaddStep').onclick = () => { draft.steps.push({text: '', mom: false, tap: 0, need: null, img: null, icons: []}); drawDraft(); };
+$('#aaddIng').onclick = () => { draft.ingr.push({label: '', img: null, al: [], opt: false, n: 0, a: null}); drawDraft(); };
+$('#v-add').addEventListener('input', e => { const t = e.target;
+  if (t.dataset.ai) draft.ingr[+t.dataset.ai].label = t.value;
+  if (t.dataset.as) draft.steps[+t.dataset.as].text = t.value; });
+$('#v-add').addEventListener('change', e => { const t = e.target;
+  if (t.dataset.aopt) draft.ingr[+t.dataset.aopt].opt = t.checked;
+  if (t.dataset.ai) { const inf = ingInfo(t.value); Object.assign(draft.ingr[+t.dataset.ai], inf); drawDraft(); } });
+$('#v-add').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.awho) { const s = draft.steps[+t.dataset.awho]; s.mom = !s.mom; drawDraft(); }
+  if (t.dataset.adel) { const k = +t.dataset.adel.slice(1); (t.dataset.adel[0] === 'i' ? draft.ingr : draft.steps).splice(k, 1); drawDraft(); } });
+$('#qedit').onclick = () => addView(Q[qi].k);
+$('#qdel').onclick = () => { if (!confirm(`Видалити рецепт «${Q[qi].title}»?`)) return;
+  const k = Q[qi].k; CUSTOM = CUSTOM.filter(c => c.k !== k); store('kq-custom', CUSTOM); FAV = FAV.filter(x => x !== k); store('kq-fav', FAV); rebuild(); home(); };
+
 $('#heroBtn').onclick = () => say('hello', $('#hello').textContent);
 $('#toDipl').onclick = dipl;
 $('#lvBtn').onclick = awards;

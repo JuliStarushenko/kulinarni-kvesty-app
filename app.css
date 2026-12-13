@@ -1,0 +1,192 @@
+/* Кулінарні квести — оформлення. Редагується руками; після змін: python3 tools/pwa_build.py */
+/* ---------- основа ---------- */
+:root{--bg:#fdf3dc;--card:#fffaf0;--ink:#3a2a22;--mut:#8a6a55;--acc:#e8641b;--go:#43a047;--line:#3a2a22;--mom:#fff0dd}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 'Nunito',ui-rounded,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
+ padding:calc(10px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+.view{display:none;flex:1;flex-direction:column;gap:14px}.view.on{display:flex}
+.bar{display:flex;align-items:center;gap:10px;min-height:56px}
+.round{width:56px;height:56px;flex:none;border-radius:50%;background:var(--card);border:2.5px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.round svg{width:28px;height:28px}.round img{width:44px;height:44px;object-fit:contain}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);border:2.5px solid var(--line);border-radius:30px;padding:6px 14px;font-weight:900}
+.pill img{width:26px;height:26px}
+h1{font-size:clamp(28px,8.5vw,38px);line-height:1.05;margin:0;font-weight:900}
+h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
+
+/* ---------- головний екран ---------- */
+.hero{display:flex;align-items:center;gap:8px;background:#ffd54f;border:3px solid var(--line);border-radius:28px;padding:14px 10px 14px 18px}
+.hero .t{flex:1}.hero p{margin:6px 0 0;font-weight:800}
+.hero #heroBtn{flex:none}.hero img{width:clamp(96px,28vw,130px);height:clamp(96px,28vw,130px);object-fit:cover;border-radius:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:900px){#app{max-width:960px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.q{position:relative;background:var(--c);border:2.5px solid var(--line);border-radius:22px;padding:10px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.q:active{transform:scale(.96)}
+.q .n{position:absolute;z-index:1;top:14px;left:14px;background:#fff;border:2px solid var(--line);border-radius:12px;font-size:12px;font-weight:900;padding:0 8px}
+.q .d{aspect-ratio:4/3;background:var(--soft);border-radius:14px;overflow:hidden}
+.art img{max-width:100%;max-height:100%;object-fit:contain;border-radius:20px}
+.q .d img,.dishbig img,.done-art img{width:100%;height:100%;object-fit:cover;display:block}
+.q b{font-size:16px;line-height:1.1;font-weight:900}
+.st{display:flex;gap:2px}.st img{width:22px;height:22px}
+
+/* ---------- кнопки ---------- */
+.big{min-height:66px;border-radius:33px;border:3px solid var(--line);background:var(--go);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 0 var(--line);transition:transform .1s;padding:0 18px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.big.alt{background:var(--card);color:var(--ink);font-size:18px}
+.big.orange{background:var(--acc)}
+.big svg{width:32px;height:32px}
+
+/* ---------- екран рецепта ---------- */
+.dishbig{background:var(--soft);border:3px solid var(--line);border-radius:28px;overflow:hidden;aspect-ratio:4/3;width:min(100%,calc(min(38vh,420px)*4/3));margin:0 auto;position:relative}
+.timer{position:absolute;right:12px;top:12px;background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:2px 12px;font-weight:900;display:flex;gap:4px;align-items:center}
+.timer img{width:20px;height:20px}
+.sub{color:var(--mut);font-weight:800;margin:4px 0 0}
+.lbl{font-weight:900;font-size:20px}
+.ings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ing{position:relative;background:var(--soft);border:2.5px solid var(--line);border-radius:18px;padding:8px 4px;text-align:center;transition:transform .15s}
+.ing .pics{height:60px;display:flex;align-items:center;justify-content:center;gap:2px}
+.ing .pics img{height:56px;width:56px;object-fit:contain;border-radius:12px}.ing .pics.many img{height:40px;width:40px}
+.ing .times{font-weight:900;font-size:20px}
+.ing .l{font-size:13px;line-height:1.15;font-weight:800;margin-top:4px;display:block}.ing .l b{font-size:17px;color:var(--acc)}
+.ing.ok{background:#c8e6c9}
+.ing.ok::after{content:"";position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border:2.5px solid var(--line)}
+
+/* ---------- крок ---------- */
+.dots{flex:1;display:flex;gap:6px;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line);background:var(--card)}
+.dots i.on{background:var(--acc)}.dots i.cur{transform:scale(1.35)}
+.stepcard{flex:1;background:var(--card);border:3px solid var(--line);border-radius:30px;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;min-height:0}
+.stepcard.mom{background:var(--mom);border-style:dashed;border-color:var(--acc)}
+.stepnum{position:absolute;z-index:1;top:-14px;left:-6px;width:52px;height:52px;border-radius:50%;background:var(--c);border:3px solid var(--line);display:grid;place-items:center;font-size:28px;font-weight:900}
+.art{flex:1;min-height:200px;display:flex;align-items:center;justify-content:center}
+.tx{font-size:26px;line-height:1.15;font-weight:900;text-align:center}
+.tx b{color:var(--acc)}
+.momtag{display:none;align-self:center;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:30px;padding:4px 16px 4px 4px;font-weight:900;font-size:18px}
+.momtag img{width:40px;height:40px;background:#fff;border-radius:50%;object-fit:contain}
+.mom .momtag{display:flex}
+
+/* ---------- квест виконано, диплом ---------- */
+.done-art{aspect-ratio:4/3;width:min(100%,calc(min(30vh,320px)*4/3));margin:0 auto;border-radius:24px;overflow:hidden}
+.stars{display:flex;justify-content:center;gap:10px}
+.stars button{width:78px;height:78px;transition:transform .2s}.stars img{width:100%;height:100%;object-fit:contain}
+.stars button.on{transform:rotate(-8deg) scale(1.08)}
+.faces{display:flex;justify-content:center;gap:16px}
+.faces button{width:66px;height:66px;border-radius:50%;opacity:.55;transition:.2s;overflow:hidden}
+.faces img{width:100%;height:100%;object-fit:contain}
+.faces button.on{opacity:1;transform:scale(1.15);box-shadow:0 0 0 4px var(--acc)}
+.center{text-align:center}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .4s}
+.dipl{background:#fffaf0;border:3px solid var(--line);outline:8px solid #ffb74d;outline-offset:-16px;border-radius:28px;padding:34px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dipl .hat{width:96px;height:96px;object-fit:contain;border-radius:24px}
+.dipl h2{color:var(--acc);font-size:44px;letter-spacing:2px}
+.dipl .nm{font-size:40px;font-weight:900;border-bottom:3px dashed var(--line);padding:0 20px;min-width:60%}
+.dgrid{display:grid;grid-template-columns:repeat(4,58px);gap:8px;margin:12px 0}
+.dgrid div{position:relative;width:58px;height:58px}.dgrid img{width:100%;height:100%;border-radius:14px}
+.dgrid span{position:absolute;inset:0;display:grid;place-items:center;padding-top:6px;font-weight:900}
+
+/* ---------- для дорослих ---------- */
+.box{background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:12px 18px}
+.box li{margin:10px 0}.box h3{margin:4px 0 8px;font-size:19px}
+.field{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field input{font:inherit;font-size:18px;font-weight:800;padding:10px 14px;border:2.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);flex:1;min-width:140px;-webkit-user-select:text;user-select:text}
+.sw{display:flex;align-items:center;gap:12px;font-weight:800;margin:8px 0}
+.sw input{width:26px;height:26px;accent-color:var(--go)}
+.hold{position:relative;overflow:hidden}
+.hold::before{content:"";position:absolute;inset:0;background:rgba(232,100,27,.25);transform:scaleX(var(--p,0));transform-origin:left}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:0}
+.ok-msg{color:var(--go);font-weight:900}
+
+/* ---------- рівень, вкладки, мови ---------- */
+.lvl{display:flex;align-items:center;gap:8px;background:var(--card);border:2.5px solid var(--line);border-radius:30px;padding:4px 12px 4px 4px;font-weight:900;font-size:14px;line-height:1.1;text-align:left}
+.lvl .badge{width:40px;height:40px;border-radius:50%;background:#ffd54f;border:2.5px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none}
+.bar2{display:block;width:84px;height:9px;border-radius:5px;background:#eee0c8;border:2px solid var(--line);overflow:hidden;margin-top:3px}
+.bar2 i{display:block;height:100%;background:var(--go);transition:width .6s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:2.5px solid var(--line);border-radius:22px;padding:6px 16px;font-weight:900;background:var(--card)}
+.tabs button.on{background:var(--acc);color:#fff}
+.langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.langs button{border:2px solid var(--line);border-radius:18px;padding:4px 12px;font-weight:900;font-size:14px;background:var(--card)}
+.langs button.on{background:var(--acc);color:#fff}
+.hidnote{font-size:13px;font-weight:800;color:var(--mut);margin:0}
+.q .fav{position:absolute;z-index:1;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center}
+.q .fav svg,.round.heart svg{width:18px;height:18px;color:#e53935}
+.round.heart svg{width:28px;height:28px;color:#bbb}.round.heart.on svg{color:#e53935}
+.round.heart.on{background:#ffebee}
+.anote{background:#fff3e0;border:2px dashed var(--acc);border-radius:16px;padding:8px 12px;font-size:14px;font-weight:800;margin:0}
+.big.pulse{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* ---------- лічильник тапів і «прибери за собою» ---------- */
+.tapper{align-self:center;width:120px;height:120px;border-radius:50%;border:4px solid var(--line);background:#ffd54f;font-size:44px;font-weight:900;box-shadow:0 6px 0 var(--line);display:grid;place-items:center;line-height:1}
+.tapper small{display:block;font-size:14px}
+.tapper:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.tapper.full{background:var(--go);color:#fff}
+.tasks{display:flex;flex-direction:column;gap:10px}
+.task{display:flex;align-items:center;gap:14px;background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:8px 14px 8px 8px;font-size:20px;font-weight:900;text-align:left;position:relative;padding-right:56px}
+.task img{width:64px;height:64px;object-fit:contain;border-radius:14px;flex:none}
+.task.ok{background:#c8e6c9}
+.task.ok::after{content:"";position:absolute;right:12px;width:34px;height:34px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;border:2.5px solid var(--line)}
+.linkbtn{align-self:center;font-weight:800;color:var(--mut);text-decoration:underline;padding:6px}
+.xp{align-self:center;background:#ffd54f;border:2.5px solid var(--line);border-radius:20px;padding:4px 16px;font-weight:900;font-size:18px}
+
+/* ---------- вітання з рівнем чи наліпкою, нагороди ---------- */
+.ov{position:fixed;inset:0;background:rgba(58,42,34,.55);display:grid;place-items:center;padding:20px;z-index:10}
+.ov .card{background:var(--card);border:3px solid var(--line);border-radius:30px;padding:24px;max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;animation:pop .5s}
+.ov .card img{width:130px;height:130px;object-fit:contain}
+.ov .card h2{color:var(--acc)}
+.stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stk div{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:10px 6px;text-align:center;font-size:13px;font-weight:800;line-height:1.15}
+.stk img{width:64px;height:64px;object-fit:contain;margin:0 auto 6px;border-radius:50%;background:#fff3c4;border:3px dashed var(--acc);padding:4px}
+.stk .no{opacity:.45}.stk .no img{filter:grayscale(1);border-color:#bbb;background:#eee}
+.lvcard{background:#ffd54f;border:3px solid var(--line);border-radius:26px;padding:16px;text-align:center}
+.lvcard .bar2{width:100%;height:16px;margin:10px 0 4px}
+.lvsteps{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--mut);gap:2px;flex-wrap:wrap}
+.lvsteps .on{color:var(--ink)}
+.edname{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:3px 12px;font-size:14px;font-weight:900}
+.edname svg{width:16px;height:16px}
+.namebox{background:var(--card);border:3px dashed var(--acc);border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.namebox .field input{font-size:22px}
+
+/* ---------- алергени ---------- */
+.al{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2.5px solid var(--line);border-radius:18px;padding:10px 14px}
+.al input{width:28px;height:28px;accent-color:var(--acc);flex:none;margin-top:2px}
+.al b{font-size:18px}.al p{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--mut)}
+.al.on{background:#fff3e0;border-color:var(--acc)}
+
+/* ---------- свій рецепт ---------- */
+.addq{border-style:dashed!important;background:var(--card)!important;align-items:center;justify-content:center;text-align:center!important;min-height:180px}
+.addq .plus{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-size:44px;font-weight:900;display:grid;place-items:center;line-height:1}
+.d.nopic img,.dishbig.nopic img{object-fit:contain!important;padding:12%}
+.letter{width:56px;height:56px;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--acc)}
+.art .icons{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.art .icons img{width:min(30vw,150px);height:min(30vw,150px);object-fit:contain}
+textarea{font:inherit;font-size:16px;font-weight:700;width:100%;padding:10px 12px;border:2.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;resize:vertical}
+.alist{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.arow{display:grid;grid-template-columns:40px minmax(0,1fr) 32px;gap:4px 8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 8px}
+.arow .opt,.arow .tags,.arow .who{grid-column:2/4;justify-self:start}
+.filebtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:2px dashed var(--line);border-radius:16px;padding:8px 14px;font-weight:900;cursor:pointer;background:#fff}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+.arow img,.arow .letter{width:40px;height:40px;object-fit:contain;font-size:20px;flex:none}
+.arow input:not([type]){width:100%;font:inherit;font-weight:800;border:0;border-bottom:2px dashed #ccc;padding:4px;background:none;-webkit-user-select:text;user-select:text}
+.arow textarea{width:100%;border-width:0;padding:4px;font-size:15px}
+.arow.step{align-items:flex-start}.arow.mom{background:var(--mom);border-color:var(--acc);border-style:dashed}
+.arow .num{justify-self:center;width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.arow .who{border:2px solid var(--line);border-radius:16px;padding:4px 10px;font-weight:900;font-size:14px;background:var(--card)}
+.arow.mom .who{background:var(--acc);color:#fff}
+.arow .x{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:900;flex:none}
+.arow .opt{font-size:13px;font-weight:800;display:flex;gap:4px;align-items:center}
+.arow .tags{font-size:12px;font-weight:800;color:var(--acc)}
+.aphoto img{width:80px;height:60px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+/* ---------- дрібні помічники ---------- */
+.push{margin-left:auto}.h2s{font-size:26px}.stack{display:flex;flex-direction:column;gap:10px}
+.plain{margin:0;font-weight:800}.gap{margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

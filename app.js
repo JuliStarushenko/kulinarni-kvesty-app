@@ -106,10 +106,10 @@ const fanfare = () => [523, 659, 784, 1047].forEach((f, k) => tone(f, .25, 'tria
 
 // Готовий mp3, а якщо його для цієї репліки немає — голос пристрою.
 const player = new Audio(); player.preload = 'auto';
+function hush() { try { speechSynthesis.cancel(); } catch (e) {} player.pause(); }
 function say(id, fallback, force) {
   if (!voiceOn && !force) return;
-  try { speechSynthesis.cancel(); } catch (e) {}
-  player.pause();
+  hush();
   const text = fallback || LINES[id];
   if (!id || !VOICED.has(id)) return deviceVoice(text);
   player.src = (LANG === 'uk' ? 'audio/' : `audio/${LANG}/`) + id + '.mp3';
@@ -137,6 +137,7 @@ function confetti() {
 // ================================================================ екрани
 const viewNow = () => { const v = $('.view.on'); return v ? v.id.slice(2) : ''; };
 function show(v) {
+  hush();   // інший екран — попередня репліка замовкає
   $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   window.scrollTo(0, 0);
   const cooking = v === 'step' || v === 'clean';
@@ -481,7 +482,7 @@ $('#nameBox').onsubmit = e => {
 };
 $('#nameIn').oninput = e => { name = e.target.value.trim().slice(0, 20); store('kq-name', name); showName(); };
 $('#voiceIn').checked = voiceOn;
-$('#voiceIn').onchange = e => { voiceOn = e.target.checked; store('kq-voice', voiceOn); if (!voiceOn) { player.pause(); try { speechSynthesis.cancel(); } catch (err) {} } };
+$('#voiceIn').onchange = e => { voiceOn = e.target.checked; store('kq-voice', voiceOn); if (!voiceOn) hush(); };
 $('#sfxIn').checked = sfxOn;
 $('#sfxIn').onchange = e => { sfxOn = e.target.checked; store('kq-sfx', sfxOn); };
 $('#reset').onclick = () => {
@@ -537,7 +538,11 @@ async function keepAwake(on) {
     } else if (!on && wakeLock) { const w = wakeLock; wakeLock = null; await w.release(); }
   } catch (e) {}
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(['step', 'clean'].includes(viewNow())); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') keepAwake(['step', 'clean'].includes(viewNow()));
+  else hush();   // згорнули застосунок чи перейшли на іншу вкладку — не говоримо у фоні
+});
+addEventListener('pagehide', hush);
 
 // ================================================================ встановлення на робочий стіл
 {

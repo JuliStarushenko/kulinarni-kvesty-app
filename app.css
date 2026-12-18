@@ -131,6 +131,10 @@ h2{font-size:30px;line-height:1.05;margin:0;font-weight:900}
 .tapper small{display:block;font-size:14px}
 .tapper:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
 .tapper.full{background:var(--go);color:#fff}
+.tapper .go{font-size:22px}
+.tapper.going{animation:stir 1.2s linear infinite}
+@keyframes stir{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion: reduce){.tapper.going{animation:none}}
 .tasks{display:flex;flex-direction:column;gap:10px}
 .task{display:flex;align-items:center;gap:14px;background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:8px 14px 8px 8px;font-size:20px;font-weight:900;text-align:left;position:relative;padding-right:56px}
 .task img{width:64px;height:64px;object-fit:contain;border-radius:14px;flex:none}

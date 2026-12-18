@@ -107,6 +107,21 @@ const fanfare = () => [523, 659, 784, 1047].forEach((f, k) => tone(f, .25, 'tria
 // Готовий mp3, а якщо його для цієї репліки немає — голос пристрою.
 const player = new Audio(); player.preload = 'auto';
 function hush() { try { speechSynthesis.cancel(); } catch (e) {} player.pause(); }
+
+// Помішування: одне натискання — і звук ложки йде по колу, лічильник рахує оберти сам (руки вільні, щоб мішати)
+const stirSnd = new Audio('audio/sfx/stir.wav'); stirSnd.loop = true; stirSnd.preload = 'auto';
+let stirTimer = null;
+function stopStir() { clearInterval(stirTimer); stirTimer = null; stirSnd.pause(); $('#tapper').classList.remove('going'); }
+const STIR_TURN = 1200;   // один оберт = один такт мелодії (tools/stir_sfx.py: 10 тактів по 1,2 с)
+function startStir(s) {
+  stirSnd.currentTime = (taps * STIR_TURN / 1000) % (stirSnd.duration || 12);   // після паузи — з того ж такту
+  stirSnd.play().catch(() => {});
+  $('#tapper').classList.add('going');
+  stirTimer = setInterval(() => {
+    taps++; tapperText(s); pop($('#tapper'));
+    if (taps >= s.tap) { stopStir(); $('#tapper').classList.add('full'); confetti(); say('tap_ok'); }
+  }, STIR_TURN);
+}
 function say(id, fallback, force) {
   if (!voiceOn && !force) return;
   hush();
@@ -137,7 +152,7 @@ function confetti() {
 // ================================================================ екрани
 const viewNow = () => { const v = $('.view.on'); return v ? v.id.slice(2) : ''; };
 function show(v) {
-  hush();   // інший екран — попередня репліка замовкає
+  hush(); stopStir();   // інший екран — попередня репліка замовкає
   $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   window.scrollTo(0, 0);
   const cooking = v === 'step' || v === 'clean';
@@ -219,7 +234,7 @@ function step(k) {
   $('#next').innerHTML = s.mom ? esc(T.momDid) : `${icon('check')} ${esc(T.did)}`;
   show('step'); say(s.a, stepLine(s));
 }
-const tapperText = s => { $('#tapper').innerHTML = `${taps}<small>${T.tapOf} ${s.tap}</small>`; };
+const tapperText = s => { $('#tapper').innerHTML = !s.stir || taps || stirTimer ? `${taps}<small>${T.tapOf} ${s.tap}</small>` : `<span class="go">${esc(T.stirGo)}</span>`; };
 
 function clean() {
   $('#ctasks').innerHTML = cur.clean.map(c => `<button class="task" data-c="${c.a}"><img src="${im(c.img)}" alt="">${esc(c.text)}</button>`).join('');
@@ -347,8 +362,13 @@ $('#cskip').onclick = () => { cleaned = false; done(); };
 $('#speak').onclick = () => { const s = cur.steps[si]; say(s.a, stepLine(s), true); };
 $('#tapper').onclick = () => {
   const s = cur.steps[si]; if (taps >= s.tap) return;
-  taps++; tone(400 + taps * 60, .1, 'square', 0, .08); tapperText(s); pop($('#tapper'));
-  if (taps === s.tap) { $('#tapper').classList.add('full'); confetti(); say('tap_ok'); }
+  if (!s.stir) {                             // рахуємо натискання (полунички, розминання)
+    taps++; tone(400 + taps * 60, .1, 'square', 0, .08); tapperText(s); pop($('#tapper'));
+    if (taps === s.tap) { $('#tapper').classList.add('full'); confetti(); say('tap_ok'); }
+    return;
+  }
+  if (stirTimer) return stopStir();          // ще раз натиснули — пауза
+  hush(); startStir(s); tapperText(s); pop($('#tapper'));
 };
 $('#fav').onclick = () => {
   const k = key(qi), on = !favs.includes(k);
@@ -540,9 +560,9 @@ async function keepAwake(on) {
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') keepAwake(['step', 'clean'].includes(viewNow()));
-  else hush();   // згорнули застосунок чи перейшли на іншу вкладку — не говоримо у фоні
+  else { hush(); stopStir(); }   // згорнули застосунок чи перейшли на іншу вкладку — не говоримо у фоні
 });
-addEventListener('pagehide', hush);
+addEventListener('pagehide', () => { hush(); stopStir(); });
 
 // ================================================================ встановлення на робочий стіл
 {

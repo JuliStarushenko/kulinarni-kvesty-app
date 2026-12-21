@@ -7,10 +7,10 @@ const KW = [
   [/яй?ц|яєч|huevo|(^|[^\p{L}])(eggs?|eier?)([^\p{L}]|$)|eigelb|eiweiß|egg yolk/u, "ic_egg", ["egg"]],
   [/вершков\S* сир|крем-сир|сир крем|маскарпоне|філадельф|cream cheese|queso crema|queso untable|frischkäse|mascarpone|philadelphia/u, "ic_cream_cheese", ["milk"]],
   [/кисломолоч|творог|рікот|сирк|cottage cheese|ricotta|requesón|quark|hüttenkäse/u, "ic_cottage", ["milk"]],
-  [/тертий сир|сир тверд|моцарел|пармез|чедер|голланд|grated cheese|mozzarella|parmesan|parmesano|cheddar|queso rallado|reibekäse|geriebene\S* käse|gouda/u, "ic_grated", ["milk"]],
+  [/бринз|фет[аиіу]|feta|тертий сир|сир тверд|моцарел|пармез|чедер|голланд|grated cheese|mozzarella|parmesan|parmesano|cheddar|queso rallado|reibekäse|geriebene\S* käse|gouda/u, "ic_grated", ["milk"]],
   [/молок|milk|leche|milch/u, "ic_milk", ["milk"]],
   [/йогурт|кефір|сметан|вершк|ряжан|yogh?urt|yogur|kefir|kéfir|cream|nata|sahne|schmand/u, "ic_yogurt", ["milk"]],
-  [/масл\S* вершк|вершков\S* масл|масло\b|butter|mantequilla/u, null, ["milk"]],
+  [/масл\S* вершк|вершков\S* масл|масло(?!\p{L})|butter|mantequilla/u, null, ["milk"]],
   [/банан|banan|plátano/u, "ic_banana", []],
   [/лаваш|тортиль|піта|tortilla|wrap|pita|fladenbrot/u, "ic_lavash", ["gluten"]],
   [/хліб|тост|батон|булк|багет|bread|toast|baguette|tostada|(^|[^\p{L}])(pan)([^\p{L}]|$)|brot|brötchen/u, "ic_bread", ["gluten"]],
@@ -40,7 +40,7 @@ const KW = [
   [/(^|[^\p{L}])сир|cheese|queso|käse/u, "ic_cheese", ["milk"]],
 ];
 // Що робить дорослий: ніж, гаряче, техніка, сіль і мед
-const MOM = /(^|[^\p{L}])(на|по|роз|від|об)?ріж|нарізан|ножем|ніж(?!н)|натр|терк|духовк|запік|запеч|випік|смаж|сковор|пательн|(^|[^\p{L}])вар|кип|окроп|гаряч|плит|розігр|нагр|мікрохвил|блендер|міксер|гриль|тостер|температур|°|градус|друшляк|відцід|розпуст|(^|[^\p{L}])(сіль|солі|посол)|перц(ем|ю)? (чорн|мелен)|(^|[^\p{L}])мед|knife|chop|slice|dice|grate|oven|bake|fry|frying|pan\b|boil|simmer|hot\b|heat|stove|microwave|blend|mixer|toaster|grill|drain|melt|cuchillo|cort[ae]|pica|ralla|horno|hornea|fríe|fre[ií]r|sartén|hierv|herv|cuece|caliente|calienta|fuego|microondas|batidora|licuadora|tostadora|plancha|escurr|derrit|messer|schneid|reib|ofen|back|brat|pfanne|koch|sied|heiß|herd|erhitz|erwärm|mikrowelle|mixer|pürier|toaster|abgieß|schmelz|(^|[^\p{L}])(salt|sal|salz|honey|miel|honig|pepper|pimienta|pfeffer)([^\p{L}]|$)/u;
+const MOM = /окріп|деко|вогн|вогонь|ножиц|кип’ят|\bcut\b|scissors|tray|fire|flame|flam|tijeras|blech|schere|feuer|(^|[^\p{L}])(на|по|роз|від|об)?ріж|нарізан|ножем|ніж(?!н)|натр|терк|духовк|запік|запеч|випік|смаж|сковор|пательн|(^|[^\p{L}])вар|кип|окроп|гаряч|плит|розігр|нагр|мікрохвил|блендер|міксер|гриль|тостер|температур|°|градус|друшляк|відцід|розпуст|(^|[^\p{L}])(сіль|солі|посол)|перц(ем|ю)? (чорн|мелен)|(^|[^\p{L}])мед|knife|chop|slice|dice|grate|oven|bake|fry|frying|pan\b|boil|simmer|hot\b|heat|stove|microwave|blend|mixer|toaster|grill|drain|melt|cuchillo|cort[ae]|pica|ralla|horno|hornea|fríe|fre[ií]r|sartén|hierv|herv|cuece|caliente|calienta|fuego|microondas|batidora|licuadora|tostadora|plancha|escurr|derrit|messer|schneid|reib|ofen|back|brat|pfanne|koch|sied|heiß|herd|erhitz|erwärm|mikrowelle|mixer|pürier|toaster|abgieß|schmelz|(^|[^\p{L}])(salt|sal|salz|honey|miel|honig|pepper|pimienta|pfeffer)([^\p{L}]|$)/u;
 // Дії, які весело рахувати тапами
 const TAP = /перемішай|розімни|розміша|збий|струси|потруси|вимісь|розтовчи|stir|mash|whisk|shake|knead|mix\b|mezcla|remueve|aplasta|bate|agita|amasa|rühr|zerdrück|schüttel|knet|misch/;
 // Ознаки рядка з продуктом: кількість або одиниця виміру
@@ -89,7 +89,7 @@ function parseRecipe(raw) {
     p = p.replace(/^(\d+[.)]\s*|(крок|step|paso|schritt)\s*\d+\s*[:.)-]?\s*)/i, '');
     p.split(/(?<=[.!?])\s+(?=[А-ЯІЇЄҐA-ZÁÉÍÓÚÑÄÖÜ¡¿])/u).forEach(sen => {
       sen = sen.trim(); if (sen.length < 3) return;
-      const low = sen.toLowerCase(), mom = MOM.test(low);
+      const low = sen.toLowerCase(), mom = true; // Дитячі дії обирає дорослий після перевірки.
       // алерген, згаданий лише в кроці («прикрасьте ягодами»), теж стає продуктом, щоб фільтр його бачив
       KW.forEach(([re, ic, al]) => { if (!al.length) return; const m = low.match(re);
         if (!m || ingr.some(g => re.test(g.label.toLowerCase()))) return;
@@ -122,5 +122,5 @@ function leftovers(ingr) {
   return null;
 }
 
-window.KQParser = {parseRecipe, ingInfo, stepLinks, leftovers};
+window.KQParser = {danger: text => MOM.test(text.toLowerCase()), parseRecipe, ingInfo, stepLinks, leftovers};
 })();

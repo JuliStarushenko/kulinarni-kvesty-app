@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Кулінарні квести</title>
-<meta name="description" content="Прості кулінарні квести для дітей 3–4 років: покрокові рецепти з малюнками та озвученням. Cooking quests for kids · Misiones de cocina · Koch-Quests.">
+<meta name="description" content="Прості кулінарні квести для дітей 3+ з дорослим, орієнтир 4–7 років. покрокові рецепти з малюнками та озвученням. Cooking quests for kids · Misiones de cocina · Koch-Quests.">
 <meta name="theme-color" content="#ffd54f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Квести">
@@ -43,6 +43,8 @@
       <button class="edname" id="editName"><svg><use href="#i-pen"/></svg> <span id="editTxt"></span></button></div>
     <button id="heroBtn" data-ta="helloAria"><img data-img="hero" alt=""></button>
   </div>
+  <p class="together" data-t="together"></p>
+  <button id="continueQ" class="big" hidden></button>
   <form class="namebox" id="nameBox" hidden>
     <label for="nameHome" class="lbl" data-t="nameQ"></label>
     <div class="field"><input id="nameHome" maxlength="20" data-tp="namePh" autocomplete="off" enterkeyhint="done">
@@ -53,7 +55,7 @@
   <p class="hidnote" id="hidnote"></p>
   <div class="grid" id="grid"></div>
   <button class="big alt hold" id="toParents" data-t="parentsHold"></button>
-  <div class="langs" data-langs></div>
+  <div class="langs" data-langs></div><p id="offlineHome" class="hidnote" role="status"></p>
 </section>
 
 <!-- рецепт: що потрібно -->
@@ -67,6 +69,8 @@
   <p class="anote" id="qnote" hidden></p>
   <div class="lbl" data-t="needLbl"></div>
   <div class="ings" id="qings"></div>
+  <details class="box" id="review"><summary data-t="review"></summary><p data-t="supervise"></p><ol id="outline"></ol></details>
+  <label class="checkline" id="approval"><input type="checkbox" id="checked"><span data-t="verified"></span></label>
   <button class="big" id="start"><svg><use href="#i-play"/></svg> <span data-t="start"></span></button>
   <div class="field" id="qadmin" hidden style="justify-content:center"><button class="linkbtn" id="qedit" data-t="editRecipe"></button><button class="linkbtn" id="qdel" data-t="del_"></button></div>
 </section>
@@ -93,6 +97,7 @@
       <div id="aings" class="alist"></div><button class="linkbtn" id="aaddIng" data-t="addIng"></button></div>
     <div class="box"><h3 data-t="add4"></h3><p class="hidnote" id="asum2"></p>
       <div id="asteps" class="alist"></div><button class="linkbtn" id="aaddStep" data-t="addStep"></button></div>
+    <label class="checkline"><input id="draftCheck" type="checkbox"><span data-t="verified"></span></label>
     <button class="big" id="asave"><svg><use href="#i-check"/></svg> <span data-t="saveQ"></span></button>
     <p class="note" data-t="localOnly"></p>
   </div>
@@ -109,6 +114,9 @@
     <button class="tapper" id="tapper" hidden data-ta="tapAria"></button>
   </div>
   <button class="big" id="next"></button>
+  <dialog id="adultDialog"><h2 data-t="confirmStep"></h2><p id="adultText"></p>
+    <button class="big orange hold" id="adultOK" data-t="holdStep"></button>
+    <button class="linkbtn" id="adultCancel" data-t="close"></button></dialog>
 </section>
 
 <!-- прибери за собою -->
@@ -143,7 +151,7 @@
   <div class="lvcard"><div class="sub" id="lvnum" style="color:var(--ink)"></div><h2 id="lvname"></h2>
     <div class="bar2"><i id="lvbar"></i></div><p class="hidnote" id="lvnext" style="color:var(--ink)"></p></div>
   <div class="lbl"><span data-t="stickers"></span> <span class="sub" id="stkn"></span></div>
-  <div class="stk" id="stk"></div>
+  <p id="target" class="together"></p><div class="stk" id="stk"></div>
   <p class="note" data-t="xpNote"></p>
 </section>
 
@@ -184,8 +192,12 @@
     <button class="big orange" id="installBtn" hidden data-t="installBtn"></button>
   </div>
   <div class="box">
+    <h3 data-t="profiles"></h3>
+    <div id="chefs" class="langs"></div><p data-t="profileNote" class="hidnote"></p>
+    <div class="field"><input id="newName" data-tp="namePh" maxlength="20"><button class="linkbtn" id="addChef" data-t="newChef"></button></div>
     <h3 data-t="childName"></h3>
     <div class="field"><input id="nameIn" maxlength="20" data-tp="namePh" autocomplete="off"></div>
+    <label class="checkline"><span data-t="adultLabel"></span><select id="helper"></select></label>
     <label class="sw"><input type="checkbox" id="voiceIn"> <span data-t="voiceRead"></span></label>
     <label class="sw"><input type="checkbox" id="sfxIn"> <span data-t="sfx"></span></label>
   </div>
@@ -194,6 +206,11 @@
     <p class="gap" data-t="alBox"></p>
     <button class="big orange" id="toAllergy" data-t="alBtn"></button>
   </div>
+  <div class="box"><h3 data-t="editList"></h3><div id="editList"></div>
+    <button id="export" class="linkbtn" data-t="download"></button></div>
+  <div class="box"><p id="offline" role="status"></p>
+    <button id="retry" class="linkbtn" hidden data-t="againLoad"></button>
+    <button id="allAudio" class="linkbtn" data-t="everyLang"></button></div>
   <ul class="box" data-th="tips"></ul>
   <button class="big alt" id="reset" data-t="reset"></button>
   <p class="note" id="resetMsg" aria-live="polite"></p>
@@ -201,11 +218,12 @@
 </section>
 
 <!-- вітання з новим рівнем чи наліпкою -->
-<div class="ov" id="ov" hidden><div class="card"><img id="ovimg" alt=""><h2 id="ovt"></h2><div class="lbl" id="ovx"></div><button class="big" id="ovok" data-t="hooray"></button></div></div>
+<p id="warning" role="alert" hidden></p><div class="ov" id="ov" hidden><div class="card"><img id="ovimg" alt=""><h2 id="ovt"></h2><div class="lbl" id="ovx"></div><button class="big" id="ovok" data-t="hooray"></button></div></div>
 </div>
 
 <script src="data.js"></script>
 <script src="recipe-parser.js"></script>
+<script src="filters.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

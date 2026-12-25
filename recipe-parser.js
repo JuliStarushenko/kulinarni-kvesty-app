@@ -43,6 +43,8 @@ const KW = [
 const MOM = /окріп|деко|вогн|вогонь|ножиц|кип’ят|\bcut\b|scissors|tray|fire|flame|flam|tijeras|blech|schere|feuer|(^|[^\p{L}])(на|по|роз|від|об)?ріж|нарізан|ножем|ніж(?!н)|натр|терк|духовк|запік|запеч|випік|смаж|сковор|пательн|(^|[^\p{L}])вар|кип|окроп|гаряч|плит|розігр|нагр|мікрохвил|блендер|міксер|гриль|тостер|температур|°|градус|друшляк|відцід|розпуст|(^|[^\p{L}])(сіль|солі|посол)|перц(ем|ю)? (чорн|мелен)|(^|[^\p{L}])мед|knife|chop|slice|dice|grate|oven|bake|fry|frying|pan\b|boil|simmer|hot\b|heat|stove|microwave|blend|mixer|toaster|grill|drain|melt|cuchillo|cort[ae]|pica|ralla|horno|hornea|fríe|fre[ií]r|sartén|hierv|herv|cuece|caliente|calienta|fuego|microondas|batidora|licuadora|tostadora|plancha|escurr|derrit|messer|schneid|reib|ofen|back|brat|pfanne|koch|sied|heiß|herd|erhitz|erwärm|mikrowelle|mixer|pürier|toaster|abgieß|schmelz|(^|[^\p{L}])(salt|sal|salz|honey|miel|honig|pepper|pimienta|pfeffer)([^\p{L}]|$)/u;
 // Дії, які весело рахувати тапами
 const TAP = /перемішай|розімни|розміша|збий|струси|потруси|вимісь|розтовчи|stir|mash|whisk|shake|knead|mix\b|mezcla|remueve|aplasta|bate|agita|amasa|rühr|zerdrück|schüttel|knet|misch/;
+// Із них — саме мішання (підпис «Мішай!» на кнопці)
+const STIR = /перемішай|розміша|stir|mix\b|mezcla|remueve|rühr|misch/;
 // Ознаки рядка з продуктом: кількість або одиниця виміру
 const UNIT = /\d|(^|[^\p{L}])(г|гр|кг|мл|л|ст|ч|ложк\S*|склян\S*|шт|щіпк\S*|зубч\S*|пучок|жмен\S*|упаков\S*|скибк\S*|банк\S*|пачк\S*|tbsp|tsp|cups?|oz|lb|pinch|cloves?|handful|cans?|slices?|tablespoons?|teaspoons?|cda|cdta|cucharad\S*|cuchar\S*|tazas?|pizca|dientes?|puñado|latas?|rebanadas?|el|tl|essl\S*|teel\S*|tassen?|prise|zehen?|bund|handvoll|dosen?|packung|scheiben?)([^\p{L}]|$)|за смаком|за бажанням|to taste|optional|opcional|al gusto|nach geschmack|nach belieben/u;
 // Необов'язковий продукт
@@ -122,5 +124,5 @@ function leftovers(ingr) {
   return null;
 }
 
-window.KQParser = {danger: text => MOM.test(text.toLowerCase()), parseRecipe, ingInfo, stepLinks, leftovers};
+window.KQParser = {isStir: text => STIR.test(text.toLowerCase()), danger: text => MOM.test(text.toLowerCase()), parseRecipe, ingInfo, stepLinks, leftovers};
 })();

@@ -141,7 +141,10 @@ const fanfare = () => [523, 659, 784, 1047].forEach((f, k) => tone(f, .25, 'tria
 const player = new Audio(); player.preload = 'auto';
 function hush() { player.onended=null;player.pause(); }
 
-// Помішування: одне натискання — і звук ложки йде по колу, лічильник рахує оберти сам (руки вільні, щоб мішати)
+// Мішання й розминання: одне натискання — і грає мелодія, лічильник рахує сам (руки вільні, щоб працювати).
+// У власних рецептах лічильник буває лише на таких кроках (recipe-parser.js, TAP), тож там мелодія завжди.
+const musical = s => !!(s.stir || s.mash || cur.custom);
+const goText = s => s.stir || cur.custom && KQParser.isStir(s.text) ? T.stirGo : T.musicGo;
 const stirSnd = new Audio('audio/sfx/stir.wav'); stirSnd.loop = true; stirSnd.preload = 'auto';
 let stirTimer = null;
 function stopStir() { clearInterval(stirTimer); stirTimer = null; stirSnd.pause(); $('#tapper').classList.remove('going'); }
@@ -283,6 +286,7 @@ function quest(i, quiet) {
 }
 
 function step(k) {
+  stopStir();   // мелодія попереднього кроку: до tapperText, бо він дивиться на stirTimer
   si = k; const q = cur, s = q.steps[k];
   $('#v-step').style.setProperty('--c', q.color);
   $('#dots').innerHTML = q.steps.map((_, j) => `<i class="${j <= k ? 'on' : ''} ${j === k ? 'cur' : ''}"></i>`).join('');
@@ -300,7 +304,7 @@ function step(k) {
   $('#next').innerHTML = s.mom ? esc(T.confirmStep) : `${icon('check')} ${esc(T.did)}`;
   show('step'); say(s.a, stepLine(s));
 }
-const tapperText = s => { $('#tapper').innerHTML = !s.stir || taps || stirTimer ? `${taps}<small>${T.tapOf} ${s.tap}</small>` : `<span class="go">${esc(T.stirGo)}</span>`; };
+const tapperText = s => { $('#tapper').innerHTML = !musical(s) || taps || stirTimer ? `${taps}<small>${T.tapOf} ${s.tap}</small>` : `<span class="go">${esc(goText(s))}</span>`; };
 
 function clean() {
   $('#ctasks').innerHTML = cur.clean.map(c => `<button class="task" data-c="${c.a}"><img src="${im(c.img)}" alt="">${esc(c.text)}</button>`).join('');
@@ -459,7 +463,7 @@ $('#cskip').onclick = () => { cleaned = false; done(); };
 $('#speak').onclick = () => { const s = cur.steps[si]; say(s.a, stepLine(s), true); };
 $('#tapper').onclick = () => {
   const s = cur.steps[si]; if (taps >= s.tap) return;
-  if (!s.stir) {                             // рахуємо натискання (полунички, розминання)
+  if (!musical(s)) {                         // рахуємо натискання (полунички, яйце, кульки)
     taps++; checkpoint(); tone(400 + taps * 60, .1, 'square', 0, .08); tapperText(s); pop($('#tapper'));
     if (taps === s.tap) { $('#tapper').classList.add('full'); confetti(); say('tap_ok'); }
     return;
